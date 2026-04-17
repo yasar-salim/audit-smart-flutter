@@ -45,7 +45,7 @@
     },
     {
       "name": "flutter_launcher_icons",
-      "version": "0.11.0",
+      "version": "0.14.4",
       "dependencies": [
         "args",
         "checked_yaml",
@@ -76,22 +76,26 @@
     },
     {
       "name": "intl",
-      "version": "0.17.0",
+      "version": "0.20.2",
       "dependencies": [
         "clock",
+        "meta",
         "path"
       ]
     },
     {
       "name": "file_picker",
-      "version": "5.5.0",
+      "version": "11.0.2",
       "dependencies": [
+        "cross_file",
+        "dbus",
         "ffi",
         "flutter",
         "flutter_plugin_android_lifecycle",
         "flutter_web_plugins",
         "path",
         "plugin_platform_interface",
+        "web",
         "win32"
       ]
     },
@@ -161,7 +165,7 @@
     },
     {
       "name": "image_picker",
-      "version": "0.8.9",
+      "version": "1.2.1",
       "dependencies": [
         "flutter",
         "image_picker_android",
@@ -175,19 +179,16 @@
     },
     {
       "name": "dotted_border",
-      "version": "2.1.0",
+      "version": "3.1.0",
       "dependencies": [
-        "flutter",
-        "path_drawing"
+        "flutter"
       ]
     },
     {
       "name": "flutter_typeahead",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "dependencies": [
-        "flutter",
-        "flutter_keyboard_visibility",
-        "pointer_interceptor"
+        "flutter"
       ]
     },
     {
@@ -204,7 +205,7 @@
     },
     {
       "name": "google_fonts",
-      "version": "3.0.1",
+      "version": "8.0.2",
       "dependencies": [
         "crypto",
         "flutter",
@@ -222,18 +223,18 @@
     },
     {
       "name": "flutter_svg",
-      "version": "1.1.6",
+      "version": "2.2.4",
       "dependencies": [
         "flutter",
-        "meta",
-        "path_drawing",
-        "vector_math",
-        "xml"
+        "http",
+        "vector_graphics",
+        "vector_graphics_codec",
+        "vector_graphics_compiler"
       ]
     },
     {
       "name": "cached_network_image",
-      "version": "3.3.1",
+      "version": "3.4.1",
       "dependencies": [
         "cached_network_image_platform_interface",
         "cached_network_image_web",
@@ -252,17 +253,17 @@
     },
     {
       "name": "hydrated_bloc",
-      "version": "9.1.5",
+      "version": "11.0.0",
       "dependencies": [
         "bloc",
-        "hive",
+        "hive_ce",
         "meta",
         "synchronized"
       ]
     },
     {
       "name": "flutter_bloc",
-      "version": "8.1.6",
+      "version": "9.1.1",
       "dependencies": [
         "bloc",
         "flutter",
@@ -318,23 +319,6 @@
       "version": "4.11.0",
       "dependencies": [
         "meta"
-      ]
-    },
-    {
-      "name": "image",
-      "version": "3.3.0",
-      "dependencies": [
-        "archive",
-        "meta",
-        "xml"
-      ]
-    },
-    {
-      "name": "cli_util",
-      "version": "0.3.5",
-      "dependencies": [
-        "meta",
-        "path"
       ]
     },
     {
@@ -438,8 +422,8 @@
       ]
     },
     {
-      "name": "ffi",
-      "version": "2.2.0",
+      "name": "web",
+      "version": "1.1.1",
       "dependencies": []
     },
     {
@@ -450,6 +434,13 @@
       ]
     },
     {
+      "name": "flutter_web_plugins",
+      "version": "0.0.0",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
       "name": "flutter_plugin_android_lifecycle",
       "version": "2.0.34",
       "dependencies": [
@@ -457,10 +448,16 @@
       ]
     },
     {
-      "name": "flutter_web_plugins",
-      "version": "0.0.0",
+      "name": "ffi",
+      "version": "2.2.0",
+      "dependencies": []
+    },
+    {
+      "name": "cross_file",
+      "version": "0.3.5+2",
       "dependencies": [
-        "flutter"
+        "meta",
+        "web"
       ]
     },
     {
@@ -634,16 +631,6 @@
       ]
     },
     {
-      "name": "image_picker_for_web",
-      "version": "2.2.0",
-      "dependencies": [
-        "flutter",
-        "flutter_web_plugins",
-        "image_picker_platform_interface",
-        "mime"
-      ]
-    },
-    {
       "name": "image_picker_android",
       "version": "0.8.13+16",
       "dependencies": [
@@ -653,51 +640,10 @@
       ]
     },
     {
-      "name": "path_drawing",
-      "version": "1.0.1",
-      "dependencies": [
-        "flutter",
-        "meta",
-        "path_parsing",
-        "vector_math"
-      ]
-    },
-    {
-      "name": "flutter_keyboard_visibility",
-      "version": "6.0.0",
-      "dependencies": [
-        "flutter",
-        "flutter_keyboard_visibility_linux",
-        "flutter_keyboard_visibility_macos",
-        "flutter_keyboard_visibility_platform_interface",
-        "flutter_keyboard_visibility_web",
-        "flutter_keyboard_visibility_windows",
-        "meta"
-      ]
-    },
-    {
       "name": "crypto",
       "version": "3.0.7",
       "dependencies": [
         "typed_data"
-      ]
-    },
-    {
-      "name": "http",
-      "version": "0.13.6",
-      "dependencies": [
-        "async",
-        "http_parser",
-        "meta"
-      ]
-    },
-    {
-      "name": "xml",
-      "version": "6.6.1",
-      "dependencies": [
-        "collection",
-        "meta",
-        "petitparser"
       ]
     },
     {
@@ -709,7 +655,7 @@
     },
     {
       "name": "flutter_cache_manager",
-      "version": "3.3.1",
+      "version": "3.4.1",
       "dependencies": [
         "clock",
         "collection",
@@ -725,34 +671,20 @@
     },
     {
       "name": "cached_network_image_web",
-      "version": "1.2.0",
+      "version": "1.3.1",
       "dependencies": [
         "cached_network_image_platform_interface",
         "flutter",
-        "flutter_cache_manager"
+        "flutter_cache_manager",
+        "web"
       ]
     },
     {
       "name": "cached_network_image_platform_interface",
-      "version": "4.0.0",
+      "version": "4.1.1",
       "dependencies": [
         "flutter",
         "flutter_cache_manager"
-      ]
-    },
-    {
-      "name": "hive",
-      "version": "2.2.3",
-      "dependencies": [
-        "crypto",
-        "meta"
-      ]
-    },
-    {
-      "name": "bloc",
-      "version": "8.1.4",
-      "dependencies": [
-        "meta"
       ]
     },
     {
@@ -856,14 +788,6 @@
       ]
     },
     {
-      "name": "archive",
-      "version": "3.6.1",
-      "dependencies": [
-        "crypto",
-        "path"
-      ]
-    },
-    {
       "name": "async",
       "version": "2.13.1",
       "dependencies": [
@@ -944,11 +868,6 @@
       ]
     },
     {
-      "name": "web",
-      "version": "1.1.1",
-      "dependencies": []
-    },
-    {
       "name": "platform",
       "version": "3.1.6",
       "dependencies": []
@@ -1015,14 +934,6 @@
       ]
     },
     {
-      "name": "cross_file",
-      "version": "0.3.5+2",
-      "dependencies": [
-        "meta",
-        "web"
-      ]
-    },
-    {
       "name": "file_selector_macos",
       "version": "0.9.5",
       "dependencies": [
@@ -1038,69 +949,6 @@
         "cross_file",
         "file_selector_platform_interface",
         "flutter"
-      ]
-    },
-    {
-      "name": "mime",
-      "version": "1.0.6",
-      "dependencies": []
-    },
-    {
-      "name": "path_parsing",
-      "version": "1.1.0",
-      "dependencies": [
-        "meta",
-        "vector_math"
-      ]
-    },
-    {
-      "name": "flutter_keyboard_visibility_windows",
-      "version": "1.0.0",
-      "dependencies": [
-        "flutter",
-        "flutter_keyboard_visibility_platform_interface"
-      ]
-    },
-    {
-      "name": "flutter_keyboard_visibility_web",
-      "version": "2.0.0",
-      "dependencies": [
-        "flutter",
-        "flutter_keyboard_visibility_platform_interface",
-        "flutter_web_plugins"
-      ]
-    },
-    {
-      "name": "flutter_keyboard_visibility_platform_interface",
-      "version": "2.0.0",
-      "dependencies": [
-        "flutter",
-        "meta",
-        "plugin_platform_interface"
-      ]
-    },
-    {
-      "name": "flutter_keyboard_visibility_macos",
-      "version": "1.0.0",
-      "dependencies": [
-        "flutter",
-        "flutter_keyboard_visibility_platform_interface"
-      ]
-    },
-    {
-      "name": "flutter_keyboard_visibility_linux",
-      "version": "1.0.0",
-      "dependencies": [
-        "flutter",
-        "flutter_keyboard_visibility_platform_interface"
-      ]
-    },
-    {
-      "name": "petitparser",
-      "version": "7.0.2",
-      "dependencies": [
-        "collection",
-        "meta"
       ]
     },
     {
@@ -1172,42 +1020,149 @@
       "dependencies": []
     },
     {
-      "name": "pointer_interceptor",
-      "version": "0.10.1+2",
+      "name": "cli_util",
+      "version": "0.4.2",
+      "dependencies": [
+        "meta",
+        "path"
+      ]
+    },
+    {
+      "name": "dbus",
+      "version": "0.7.12",
+      "dependencies": [
+        "args",
+        "ffi",
+        "meta",
+        "xml"
+      ]
+    },
+    {
+      "name": "xml",
+      "version": "6.6.1",
+      "dependencies": [
+        "collection",
+        "meta",
+        "petitparser"
+      ]
+    },
+    {
+      "name": "petitparser",
+      "version": "7.0.2",
+      "dependencies": [
+        "collection",
+        "meta"
+      ]
+    },
+    {
+      "name": "image_picker_for_web",
+      "version": "3.1.1",
       "dependencies": [
         "flutter",
         "flutter_web_plugins",
-        "pointer_interceptor_ios",
-        "pointer_interceptor_platform_interface",
-        "pointer_interceptor_web"
-      ]
-    },
-    {
-      "name": "pointer_interceptor_platform_interface",
-      "version": "0.10.0+1",
-      "dependencies": [
-        "flutter",
-        "plugin_platform_interface"
-      ]
-    },
-    {
-      "name": "pointer_interceptor_ios",
-      "version": "0.10.1+1",
-      "dependencies": [
-        "flutter",
-        "plugin_platform_interface",
-        "pointer_interceptor_platform_interface"
-      ]
-    },
-    {
-      "name": "pointer_interceptor_web",
-      "version": "0.10.3",
-      "dependencies": [
-        "flutter",
-        "flutter_web_plugins",
-        "plugin_platform_interface",
-        "pointer_interceptor_platform_interface",
+        "image_picker_platform_interface",
+        "mime",
         "web"
+      ]
+    },
+    {
+      "name": "mime",
+      "version": "1.0.6",
+      "dependencies": []
+    },
+    {
+      "name": "vector_graphics_codec",
+      "version": "1.1.13",
+      "dependencies": []
+    },
+    {
+      "name": "bloc",
+      "version": "9.2.0",
+      "dependencies": [
+        "meta"
+      ]
+    },
+    {
+      "name": "http",
+      "version": "1.6.0",
+      "dependencies": [
+        "async",
+        "http_parser",
+        "meta",
+        "web"
+      ]
+    },
+    {
+      "name": "vector_graphics_compiler",
+      "version": "1.2.0",
+      "dependencies": [
+        "args",
+        "meta",
+        "path",
+        "path_parsing",
+        "vector_graphics_codec",
+        "xml"
+      ]
+    },
+    {
+      "name": "path_parsing",
+      "version": "1.1.0",
+      "dependencies": [
+        "meta",
+        "vector_math"
+      ]
+    },
+    {
+      "name": "vector_graphics",
+      "version": "1.1.21",
+      "dependencies": [
+        "flutter",
+        "http",
+        "vector_graphics_codec"
+      ]
+    },
+    {
+      "name": "image",
+      "version": "4.8.0",
+      "dependencies": [
+        "archive",
+        "meta",
+        "xml"
+      ]
+    },
+    {
+      "name": "archive",
+      "version": "4.0.9",
+      "dependencies": [
+        "path",
+        "posix"
+      ]
+    },
+    {
+      "name": "posix",
+      "version": "6.5.0",
+      "dependencies": [
+        "ffi",
+        "meta",
+        "path"
+      ]
+    },
+    {
+      "name": "hive_ce",
+      "version": "2.19.3",
+      "dependencies": [
+        "crypto",
+        "isolate_channel",
+        "json_annotation",
+        "meta",
+        "web"
+      ]
+    },
+    {
+      "name": "isolate_channel",
+      "version": "0.6.1",
+      "dependencies": [
+        "meta"
       ]
     }
   ],

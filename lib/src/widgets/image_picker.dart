@@ -60,12 +60,12 @@ class _ImagePickerWidgetState extends State<ImagePickerWidget> {
             }
           },
           child: DottedBorder(
-            borderType: BorderType.RRect,
-            dashPattern: [8, 4],
-            color: widget.isRequired ? Colors.red : Colors.grey.shade400,
-            radius: Radius.circular(
-                selectedImage.length > 0 ? 32 : 16),
-            padding: EdgeInsets.all(6),
+            options: RoundedRectDottedBorderOptions(
+              radius: Radius.circular(selectedImage.length > 0 ? 32 : 16),
+              dashPattern: [8, 4],
+              color: widget.isRequired ? Colors.red : Colors.grey.shade400,
+              padding: EdgeInsets.all(6),
+            ),
             child: ClipRRect(
               borderRadius: BorderRadius.all(Radius.circular(1)),
               child: Container(
@@ -261,8 +261,8 @@ class _ImagePickerWidgetState extends State<ImagePickerWidget> {
   }
 
   _pickImage(String source) async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
-        allowMultiple: true, type: FileType.image, allowCompression: true);
+    FilePickerResult? result = await FilePicker.pickFiles(
+        allowMultiple: true, type: FileType.image);
     if (result == null) return;
 
     List<File> files = result.paths.whereType<String>().map((path) => File(path)).toList();
