@@ -55,6 +55,7 @@ class Questions {
   int? id;
   String? question;
   String? questionId;
+  String? category;
   int? photoRequired;
   int? commentRequired;
   int? answerType;
@@ -71,6 +72,7 @@ class Questions {
       {this.id,
       this.question,
       this.questionId,
+      this.category,
       this.photoRequired,
       this.commentRequired,
       this.answerType,
@@ -87,6 +89,7 @@ class Questions {
     id = json['id'];
     question = json['question'];
     questionId = json['question_id'];
+    category = json['category'];
     photoRequired = json['photo_required'];
     commentRequired = json['comment_required'];
     answerType = json['answer_type'];
@@ -116,6 +119,7 @@ class Questions {
     data['id'] = this.id;
     data['question'] = this.question;
     data['question_id'] = this.questionId;
+    data['category'] = this.category;
     data['photo_required'] = this.photoRequired;
     data['comment_required'] = this.commentRequired;
     data['answer_type'] = this.answerType;

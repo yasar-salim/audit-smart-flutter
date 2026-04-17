@@ -139,8 +139,11 @@ class SurveyCubit extends Cubit<SurveyState> {
   Future<void> calculatePoints(SurveyResponse response) async {
     final questions = response.questions ?? [];
     int total = questions
-        .map<int>((m) =>
-            (m.answers?.isNotEmpty ?? false) ? (m.visible == true ? (m.points ?? 0) : 0) : 0)
+        .map<int>((m) => m.visible == true
+            ? (m.options ?? [])
+                .map<int>((o) => o.points ?? 0)
+                .fold(0, (a, b) => a > b ? a : b)
+            : 0)
         .fold(0, (a, b) => a + b);
 
     int earned = questions
@@ -151,7 +154,6 @@ class SurveyCubit extends Cubit<SurveyState> {
             : 0)
         .fold(0, (a, b) => a + b);
 
-    // print(total.toString() + "/" + earned.toString());
     emit(SurveyPointsUpdated(total: total, earned: earned));
   }
 
@@ -171,8 +173,11 @@ class SurveyCubit extends Cubit<SurveyState> {
 
     final questions = survey.questions ?? [];
     total = questions
-        .map<int>((m) =>
-            (m.answers?.isNotEmpty ?? false) ? (m.visible == true ? (m.points ?? 0) : 0) : 0)
+        .map<int>((m) => m.visible == true
+            ? (m.options ?? [])
+                .map<int>((o) => o.points ?? 0)
+                .fold(0, (a, b) => a > b ? a : b)
+            : 0)
         .fold(0, (a, b) => a + b);
 
     earned = questions

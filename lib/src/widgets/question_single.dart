@@ -77,6 +77,27 @@ class _QuestionSingleState extends State<QuestionSingle> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if ((widget.question?.category ?? '').isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                              color: AppConfig.hintTextColor, width: 1),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          widget.question!.category!,
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            color: AppConfig.hintTextColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
                   Text(
                     '${widget.question?.questionId}: ${widget.question?.question}',
                     style: TextStyle(
@@ -135,60 +156,53 @@ class _QuestionSingleState extends State<QuestionSingle> {
                       );
                     },
                   ),
-                  SizedBox(
-                    height: 15,
-                  ),
-                  TextField(
-                          controller: _textEditingControllerComment,
-                          style: TextStyle(color: AppConfig.hintTextColor),
-                          minLines: 3,
-                          maxLines: 10,
-                          onChanged: (s) {
-                            // print('called');
-                            _updateAnswer();
-                          },
-                          decoration: new InputDecoration(
-                            hintText: 'Comments',
-                            hintStyle: TextStyle(
-                                color: AppConfig.hintTextColor,
-                                fontSize: 14.sp),
-                            filled: true,
-                            fillColor: AppConfig.textFieldFillColor,
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                  color: _selectedOption?.commentRequired == 1
-                                      ? Colors.red
-                                      : AppConfig.textFieldFillColor,
-                                  width: 1),
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(15.0),
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                  color: _selectedOption?.commentRequired == 1
-                                      ? Colors.red
-                                      : AppConfig.textFieldFillColor,
-                                  width: 1),
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(15.0),
-                              ),
-                            ),
-                          ),
+                  if (_selected != null) ...[
+                    SizedBox(height: 15),
+                    TextField(
+                      controller: _textEditingControllerComment,
+                      style: TextStyle(color: AppConfig.hintTextColor),
+                      minLines: 3,
+                      maxLines: 10,
+                      onChanged: (s) {
+                        _updateAnswer();
+                      },
+                      decoration: InputDecoration(
+                        hintText: 'Comments',
+                        hintStyle: TextStyle(
+                            color: AppConfig.hintTextColor, fontSize: 14.sp),
+                        filled: true,
+                        fillColor: AppConfig.textFieldFillColor,
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color: _selectedOption?.commentRequired == 1
+                                  ? Colors.red
+                                  : AppConfig.textFieldFillColor,
+                              width: 1),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(15.0)),
                         ),
-                  SizedBox(
-                    height: 15,
-                  ),
-                  ImagePickerWidget(
-                          enableGallery: widget.question?.gallery,
-                          onSelect: (image) {
-                            // print('got image');
-                            _selectedImage = image;
-                            _updateAnswer();
-                          },
-                          selectedFile: _selectedImage,
-                          isRequired: _selectedOption?.photoRequired == 1,
-                        )
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color: _selectedOption?.commentRequired == 1
+                                  ? Colors.red
+                                  : AppConfig.textFieldFillColor,
+                              width: 1),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(15.0)),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 15),
+                    ImagePickerWidget(
+                      enableGallery: widget.question?.gallery,
+                      onSelect: (image) {
+                        _selectedImage = image;
+                        _updateAnswer();
+                      },
+                      selectedFile: _selectedImage,
+                      isRequired: _selectedOption?.photoRequired == 1,
+                    ),
+                  ]
                 ],
               ),
             );
@@ -197,6 +211,7 @@ class _QuestionSingleState extends State<QuestionSingle> {
   }
 
   _updateAnswer() async {
+    widget.question?.answers ??= [];
     widget.question?.answers?.clear();
     widget.question?.answers?.add(s.Answer(
         id: _selectedOption?.id,

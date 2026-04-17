@@ -76,6 +76,27 @@ class _QuestionMultipleState extends State<QuestionMultiple> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if ((widget.question?.category ?? '').isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                              color: AppConfig.hintTextColor, width: 1),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          widget.question!.category!,
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            color: AppConfig.hintTextColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
                   Text(
                     '${widget.question?.questionId}: ${widget.question?.question}',
                     style: TextStyle(
@@ -147,51 +168,53 @@ class _QuestionMultipleState extends State<QuestionMultiple> {
                             textFontSize: 18,
                             text: opt.option ?? '',
                           ),
-                          TextField(
-                            controller: _textEditingControllers[index],
-                            style: TextStyle(color: AppConfig.hintTextColor),
-                            minLines: 3,
-                            maxLines: 10,
-                            onChanged: (s) {
-                              widget.question?.answers
-                                  ?.where((e) => e.id == opt.id)
-                                  .forEach((e) => e.comment = _textEditingControllers[index].text);
-                              _saveQuestion();
-                            },
-                            decoration: InputDecoration(
-                              hintText: 'Comments',
-                              hintStyle: TextStyle(color: AppConfig.hintTextColor, fontSize: 14.sp),
-                              filled: true,
-                              fillColor: AppConfig.textFieldFillColor,
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
-                                    color: commentRequired ? Colors.red : AppConfig.textFieldFillColor,
-                                    width: 1),
-                                borderRadius: const BorderRadius.all(Radius.circular(15.0)),
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
-                                    color: commentRequired ? Colors.red : AppConfig.textFieldFillColor,
-                                    width: 1),
-                                borderRadius: const BorderRadius.all(Radius.circular(15.0)),
+                          if (isSelected) ...[
+                            TextField(
+                              controller: _textEditingControllers[index],
+                              style: TextStyle(color: AppConfig.hintTextColor),
+                              minLines: 3,
+                              maxLines: 10,
+                              onChanged: (s) {
+                                widget.question?.answers
+                                    ?.where((e) => e.id == opt.id)
+                                    .forEach((e) => e.comment = _textEditingControllers[index].text);
+                                _saveQuestion();
+                              },
+                              decoration: InputDecoration(
+                                hintText: 'Comments',
+                                hintStyle: TextStyle(color: AppConfig.hintTextColor, fontSize: 14.sp),
+                                filled: true,
+                                fillColor: AppConfig.textFieldFillColor,
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: commentRequired ? Colors.red : AppConfig.textFieldFillColor,
+                                      width: 1),
+                                  borderRadius: const BorderRadius.all(Radius.circular(15.0)),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: commentRequired ? Colors.red : AppConfig.textFieldFillColor,
+                                      width: 1),
+                                  borderRadius: const BorderRadius.all(Radius.circular(15.0)),
+                                ),
                               ),
                             ),
-                          ),
-                          SizedBox(height: 15),
-                          ImagePickerWidget(
-                            enableGallery: widget.question?.gallery,
-                            onSelect: (image) {
-                              widget.question?.answers
-                                  ?.where((e) => e.id == opt.id)
-                                  .forEach((e) => e.images = image);
-                              _saveQuestion();
-                            },
-                            selectedFile: answers.where((e) => e.id == opt.id).isNotEmpty
-                                ? answers.firstWhere((e) => e.id == opt.id).images
-                                : null,
-                            isRequired: selectedOpt?.photoRequired == 1,
-                          ),
-                          SizedBox(height: 10),
+                            SizedBox(height: 15),
+                            ImagePickerWidget(
+                              enableGallery: widget.question?.gallery,
+                              onSelect: (image) {
+                                widget.question?.answers
+                                    ?.where((e) => e.id == opt.id)
+                                    .forEach((e) => e.images = image);
+                                _saveQuestion();
+                              },
+                              selectedFile: answers.where((e) => e.id == opt.id).isNotEmpty
+                                  ? answers.firstWhere((e) => e.id == opt.id).images
+                                  : null,
+                              isRequired: selectedOpt?.photoRequired == 1,
+                            ),
+                            SizedBox(height: 10),
+                          ],
                         ],
                       );
                     },
