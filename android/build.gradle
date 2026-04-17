@@ -1,16 +1,3 @@
-buildscript {
-    ext.kotlin_version = '1.7.20'
-    repositories {
-        google()
-        mavenCentral()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.1.3'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
-}
-
 allprojects {
     repositories {
         google()
@@ -18,14 +5,50 @@ allprojects {
     }
 }
 
+rootProject.ext {
+    kotlin_version = '2.1.0'
+    compileSdk = 36
+    minSdk = 23
+    targetSdk = 36
+}
+
 rootProject.buildDir = '../build'
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
 subprojects {
-    project.evaluationDependsOn(':app')
+    if (project.name != 'app') {
+        project.evaluationDependsOn(':app')
+    }
+
+    def configClosure = {
+        if (project.hasProperty('android')) {
+            project.android {
+                if (namespace == null) {
+                    namespace = project.group
+                }
+                compileSdk = rootProject.ext.compileSdk
+                defaultConfig {
+                    if (minSdkVersion == null) {
+                        minSdkVersion = rootProject.ext.minSdk
+                    }
+                    if (targetSdkVersion == null) {
+                        targetSdkVersion = rootProject.ext.targetSdk
+                    }
+                }
+            }
+        }
+    }
+
+    if (project.state.executed) {
+        configClosure()
+    } else {
+        project.afterEvaluate {
+            configClosure()
+        }
+    }
 }
 
-task clean(type: Delete) {
+tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
