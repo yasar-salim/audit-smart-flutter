@@ -16,13 +16,13 @@ class LocationAuditBusy extends LocationAuditState {
 }
 
 class LocationAuditSuccess extends LocationAuditState {
-  final List<Location> locations;
-  final List<AuditType> auditTypes;
+  final List<Location>? locations;
+  final List<AuditType>? auditTypes;
 
-  LocationAuditSuccess(this.locations,this.auditTypes);
+  LocationAuditSuccess(this.locations, this.auditTypes);
 
   @override
-  List<Object> get props => [locations,auditTypes];
+  List<Object> get props => [if (locations != null) locations!, if (auditTypes != null) auditTypes!];
 }
 
 

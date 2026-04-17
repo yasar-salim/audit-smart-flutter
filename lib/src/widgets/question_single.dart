@@ -8,13 +8,13 @@ import 'package:orison/src/widgets/image_picker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionSingle extends StatefulWidget {
-  final s.SurveyResponse survey;
-  final s.Questions question;
-  final int surveyId;
-  final void Function(List, s.AnsOptions) onOptionClick;
+  final s.SurveyResponse? survey;
+  final s.Questions? question;
+  final int? surveyId;
+  final void Function(List, s.AnsOptions?)? onOptionClick;
 
   const QuestionSingle(
-      {Key key, this.survey, this.question, this.surveyId, this.onOptionClick})
+      {Key? key, this.survey, this.question, this.surveyId, this.onOptionClick})
       : super(key: key);
 
   @override
@@ -23,12 +23,12 @@ class QuestionSingle extends StatefulWidget {
 
 class _QuestionSingleState extends State<QuestionSingle> {
   var _selected;
-  s.AnsOptions _selectedOption;
-  List<s.Image> _selectedImage;
+  s.AnsOptions? _selectedOption;
+  List<s.Image>? _selectedImage;
 
   TextEditingController _textEditingControllerComment = TextEditingController();
 
-  SurveyCubit _surveyCubit;
+  late SurveyCubit _surveyCubit;
 
   int total = 0;
   int earned = 0;
@@ -37,14 +37,18 @@ class _QuestionSingleState extends State<QuestionSingle> {
   @override
   void initState() {
     _surveyCubit = BlocProvider.of<SurveyCubit>(context);
-    if (widget.question.answers.length > 0) {
-      _selected = widget.question.answers.first.id.toString();
-      _selectedOption = widget.question.options.firstWhere(
-          (element) => element.id == widget.question.answers.first.id);
-      hideArray = _selectedOption.skippable;
-      _textEditingControllerComment.text =
-          widget.question.answers.first.comment;
-      _selectedImage = widget.question.answers.first.images;
+    final answers = widget.question?.answers ?? [];
+    if (answers.isNotEmpty) {
+      _selected = answers.first.id.toString();
+      _selectedOption = (widget.question?.options ?? [])
+          .where((e) => e.id == answers.first.id)
+          .isNotEmpty
+          ? (widget.question?.options ?? [])
+              .firstWhere((e) => e.id == answers.first.id)
+          : null;
+      hideArray = _selectedOption?.skippable ?? [];
+      _textEditingControllerComment.text = answers.first.comment ?? '';
+      _selectedImage = answers.first.images;
     }
     super.initState();
   }
@@ -74,7 +78,7 @@ class _QuestionSingleState extends State<QuestionSingle> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${widget.question.questionId}: ${widget.question.question}',
+                    '${widget.question?.questionId}: ${widget.question?.question}',
                     style: TextStyle(
                       fontSize: 20.sp,
                       color: AppConfig.hintTextColor,
@@ -85,7 +89,7 @@ class _QuestionSingleState extends State<QuestionSingle> {
                   SizedBox(
                     height: 5,
                   ),
-                  (widget.question.guidelines != null)
+                  (widget.question?.guidelines != null)
                       ? Align(
                           alignment: Alignment.centerRight,
                           child: GestureDetector(
@@ -94,7 +98,7 @@ class _QuestionSingleState extends State<QuestionSingle> {
                                     context: context,
                                     builder: (_) => AlertDialog(
                                           content: Text(
-                                              '${widget.question.guidelines}'),
+                                              '${widget.question?.guidelines}'),
                                         ));
                               },
                               child: Icon(
@@ -109,34 +113,32 @@ class _QuestionSingleState extends State<QuestionSingle> {
                   ListView.builder(
                     physics: NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
-                    itemCount: widget.question.options.length,
+                    itemCount: (widget.question?.options?.length ?? 0),
                     itemBuilder: (context, index) {
+                      final opts = widget.question?.options ?? [];
+                      final opt = opts[index];
                       return CustomRadio(
                         onSelect: (value) {
-                          setState(() {
-                            _selected = value;
-                          });
-
-                          _selectedOption = widget.question.options.firstWhere(
-                              (element) => element.id == int.parse(value));
-                          widget.onOptionClick(
-                              widget.question.options, _selectedOption);
+                          setState(() { _selected = value; });
+                          if (value != null) {
+                            _selectedOption = opts.where((e) => e.id == int.tryParse(value)).isNotEmpty
+                                ? opts.firstWhere((e) => e.id == int.tryParse(value))
+                                : null;
+                          }
+                          widget.onOptionClick?.call(opts, _selectedOption);
                           _updateAnswer();
                         },
                         selectedValue: _selected,
-                        value: widget.question.options[index].id.toString(),
+                        value: opt.id?.toString(),
                         textFontSize: 18,
-                        text: widget.question.options[index].option,
+                        text: opt.option ?? '',
                       );
                     },
                   ),
                   SizedBox(
-                    height: _selectedOption != null ? 15 : 0,
+                    height: 15,
                   ),
-                  _selectedOption !=
-                          null /*&&
-                          _selectedOption.commentRequired == 1*/
-                      ? TextField(
+                  TextField(
                           controller: _textEditingControllerComment,
                           style: TextStyle(color: AppConfig.hintTextColor),
                           minLines: 3,
@@ -154,47 +156,39 @@ class _QuestionSingleState extends State<QuestionSingle> {
                             fillColor: AppConfig.textFieldFillColor,
                             focusedBorder: OutlineInputBorder(
                               borderSide: BorderSide(
-                                  color: _selectedOption.commentRequired == 1
+                                  color: _selectedOption?.commentRequired == 1
                                       ? Colors.red
                                       : AppConfig.textFieldFillColor,
                                   width: 1),
                               borderRadius: const BorderRadius.all(
-                                const Radius.circular(15.0),
+                                Radius.circular(15.0),
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderSide: BorderSide(
-                                  color: _selectedOption.commentRequired == 1
+                                  color: _selectedOption?.commentRequired == 1
                                       ? Colors.red
                                       : AppConfig.textFieldFillColor,
                                   width: 1),
                               borderRadius: const BorderRadius.all(
-                                const Radius.circular(15.0),
+                                Radius.circular(15.0),
                               ),
                             ),
                           ),
-                        )
-                      : Container(),
+                        ),
                   SizedBox(
-                    height: _selectedOption !=
-                            null /*&&
-                            _selectedOption.commentRequired == 1*/
-                        ? 15
-                        : 0,
+                    height: 15,
                   ),
-                  _selectedOption !=
-                          null /* && _selectedOption.photoRequired == 1*/
-                      ? ImagePickerWidget(
-                          enableGallery: widget.question.gallery,
+                  ImagePickerWidget(
+                          enableGallery: widget.question?.gallery,
                           onSelect: (image) {
                             // print('got image');
                             _selectedImage = image;
                             _updateAnswer();
                           },
                           selectedFile: _selectedImage,
-                          isRequired: _selectedOption.photoRequired == 1,
+                          isRequired: _selectedOption?.photoRequired == 1,
                         )
-                      : Container()
                 ],
               ),
             );
@@ -203,17 +197,17 @@ class _QuestionSingleState extends State<QuestionSingle> {
   }
 
   _updateAnswer() async {
-    int dec = 0;
-    if (widget.question.answers.length > 0)
-      dec = widget.question.answers.first.points;
-    widget.question.answers.clear();
-    widget.question.answers.add(s.Answer(
-        id: _selectedOption.id,
+    widget.question?.answers?.clear();
+    widget.question?.answers?.add(s.Answer(
+        id: _selectedOption?.id,
         comment: _textEditingControllerComment.text,
         images: _selectedImage,
-        points: _selectedOption.points));
-    await _surveyCubit.updateQuestion(widget.surveyId, widget.question);
-    await _surveyCubit.decrementAndIncrementPoints(
-        total, earned, widget.survey);
+        points: _selectedOption?.points));
+    if (widget.surveyId != null && widget.question != null) {
+      await _surveyCubit.updateQuestion(widget.surveyId!, widget.question!);
+    }
+    if (widget.survey != null) {
+      await _surveyCubit.decrementAndIncrementPoints(total, earned, widget.survey!);
+    }
   }
 }

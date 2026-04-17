@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class RoundAppButton extends StatelessWidget {
   final String title;
   final String subtitle;
-  final Function onPressed;
+  final VoidCallback? onPressed;
   final BoxShadow shadowTheme;
   final Color color;
   final Color titleColor;
@@ -16,9 +16,9 @@ class RoundAppButton extends StatelessWidget {
   final double titleFontSize;
 
   const RoundAppButton({
-    Key key,
-    @required this.title,
-    @required this.onPressed,
+    Key? key,
+    required this.title,
+    required this.onPressed,
     this.shadowTheme = AppConfig.boxShadowTheme,
     this.color = AppConfig.primaryButtonColor,
     this.titleColor = AppConfig.white,

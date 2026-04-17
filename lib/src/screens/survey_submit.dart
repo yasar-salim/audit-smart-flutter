@@ -8,9 +8,7 @@ import 'package:orison/src/models/survey_response.dart';
 import 'package:orison/src/utils/app_config.dart';
 import 'package:orison/src/utils/constants.dart';
 import 'package:orison/src/widgets/custom_checkbox.dart';
-import 'package:orison/src/widgets/dashboard_item.dart';
 import 'package:orison/src/widgets/round_app_button.dart';
-import 'package:orison/src/widgets/survey_item_card.dart';
 import 'package:orison/src/widgets/title.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:percent_indicator/percent_indicator.dart';
@@ -18,9 +16,9 @@ import 'package:toast/toast.dart';
 
 class SurveySubmitScreen extends StatefulWidget {
   static const String routeName = Constants.SURVEY_SUBMIT;
-  final SurveyResponse surveyResponse;
+  final SurveyResponse? surveyResponse;
 
-  const SurveySubmitScreen({Key key, this.surveyResponse}) : super(key: key);
+  const SurveySubmitScreen({Key? key, this.surveyResponse}) : super(key: key);
   @override
   _SurveySubmitScreenState createState() => _SurveySubmitScreenState();
 }
@@ -28,7 +26,7 @@ class SurveySubmitScreen extends StatefulWidget {
 class _SurveySubmitScreenState extends State<SurveySubmitScreen> {
   bool _isAgree = false;
   SurveyCubit _surveyCubit = SurveyCubit();
-  ProgressDialog progressDialog;
+  late ProgressDialog progressDialog;
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +96,7 @@ class _SurveySubmitScreenState extends State<SurveySubmitScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               PageTitle(
-                title: 'Audit #${widget.surveyResponse.surveyId}',
+                title: 'Audit #${widget.surveyResponse?.surveyId}',
               ),
               Divider(
                 thickness: 0.5,
@@ -160,7 +158,7 @@ class _SurveySubmitScreenState extends State<SurveySubmitScreen> {
                         ? null
                         : () {
                             _surveyCubit
-                                .submitSurvey(widget.surveyResponse.surveyId);
+                                .submitSurvey(widget.surveyResponse!.surveyId!);
                           },
                     padding: 25.0,
                     titleFontSize: 18.0,

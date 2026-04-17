@@ -31,7 +31,7 @@ class AppNavigatorSurveyProcessing extends AppNavigatorState {
 
 class AppNavigatorSurveyStart extends AppNavigatorState {
   final String route = Constants.SURVEY_START;
-  final SurveyResponse surveyResponse;
+  final SurveyResponse? surveyResponse;
 
   AppNavigatorSurveyStart(this.surveyResponse);
 
@@ -67,7 +67,7 @@ class AppNavigatorProfileFragment extends AppNavigatorState {
 
 class AppNavigatorSurveyQuestionnaire extends AppNavigatorState {
   final String route = Constants.SURVEY_QUESTIONNAIRE;
-  final SurveyResponse surveyResponse;
+  final SurveyResponse? surveyResponse;
 
   AppNavigatorSurveyQuestionnaire(this.surveyResponse);
 
@@ -77,7 +77,7 @@ class AppNavigatorSurveyQuestionnaire extends AppNavigatorState {
 
 class AppNavigatorSurveySubmit extends AppNavigatorState {
   final String route = Constants.SURVEY_SUBMIT;
-  final SurveyResponse surveyResponse;
+  final SurveyResponse? surveyResponse;
 
   AppNavigatorSurveySubmit(this.surveyResponse);
 

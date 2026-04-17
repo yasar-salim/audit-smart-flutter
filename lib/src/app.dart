@@ -41,8 +41,8 @@ class App extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             builder: (context, child) {
               return MediaQuery(
-                data: MediaQuery.of(context).copyWith(textScaleFactor: 1),
-                child: child,
+                data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1)),
+                child: child!,
               );
             },
             title: 'Orison',
@@ -69,7 +69,7 @@ class App extends StatelessWidget {
             initialRoute: Constants.SPLASH_ROUTE,
             onGenerateRoute: (settings) {
               if (settings.name == SurveyStartScreen.routeName) {
-                final SurveyResponse args = settings.arguments;
+                final SurveyResponse? args = settings.arguments as SurveyResponse?;
                 return MaterialPageRoute(
                   builder: (context) {
                     return SurveyStartScreen(
@@ -80,7 +80,7 @@ class App extends StatelessWidget {
               }
 
               if (settings.name == SurveyQuestionnaire.routeName) {
-                final SurveyResponse args = settings.arguments;
+                final SurveyResponse? args = settings.arguments as SurveyResponse?;
                 return MaterialPageRoute(
                   builder: (context) {
                     return SurveyQuestionnaire(
@@ -91,7 +91,7 @@ class App extends StatelessWidget {
               }
 
               if (settings.name == SurveySubmitScreen.routeName) {
-                final SurveyResponse args = settings.arguments;
+                final SurveyResponse? args = settings.arguments as SurveyResponse?;
                 return MaterialPageRoute(
                   builder: (context) {
                     return SurveySubmitScreen(

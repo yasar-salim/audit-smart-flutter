@@ -8,7 +8,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:orison/main.dart';
 import 'package:orison/src/app.dart';
 
 void main() {

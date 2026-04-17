@@ -1,4 +1,3 @@
-import 'dart:math';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
@@ -17,17 +16,16 @@ class LocationAuditCubit extends Cubit<LocationAuditState> {
   Future<void> getLocationsAndAuditTypes() async {
     emit(LocationAuditBusy());
     try {
-      LocationResponse locationResponse; //= await _repository.fetchLocations();
-      AuditTypesResponse
-          auditTypeResponse; //= await _repository.fetchAuditTypes();
+      late LocationResponse locationResponse;
+      late AuditTypesResponse auditTypeResponse;
       List<dynamic> response = await Future.wait([
         _repository.fetchLocations(),
         _repository.fetchAuditTypes(),
       ]);
       locationResponse = response[0];
       auditTypeResponse = response[1];
-      if ((locationResponse != null && locationResponse.status == 1) &&
-          (auditTypeResponse != null && auditTypeResponse.status == 1)) {
+      if ((locationResponse.status == 1) &&
+          (auditTypeResponse.status == 1)) {
         emit(LocationAuditSuccess(
             locationResponse.locations, auditTypeResponse.auditTypes));
       } else
@@ -38,7 +36,7 @@ class LocationAuditCubit extends Cubit<LocationAuditState> {
     }
   }
 
-  void getSurvey({Location location, AuditType auditType}) async {
+  void getSurvey({Location? location, AuditType? auditType}) async {
     emit(LocationAuditSurveyBusy());
     if (validateFields(location: location, auditType: auditType)) {
       try {
@@ -57,18 +55,7 @@ class LocationAuditCubit extends Cubit<LocationAuditState> {
     }
   }
 
-  bool validateFields({
-    Location location,
-    AuditType auditType,
-  }) {
-    if (location == null) {
-      emit(LocationAuditSurveyValidationError(1));
-      return false;
-    }
-    if (auditType == null) {
-      emit(LocationAuditSurveyValidationError(2));
-      return false;
-    }
+  bool validateFields({Location? location, AuditType? auditType}) {
     return true;
   }
 }

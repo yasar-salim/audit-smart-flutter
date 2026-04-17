@@ -1,15 +1,10 @@
 class User {
-  int id;
-  String name;
-  String email;
-  String token;
+  int? id;
+  String? name;
+  String? email;
+  String? token;
 
-  User(
-      {this.id,
-      this.name,
-      this.email,
-      this.token,
-      });
+  User({this.id, this.name, this.email, this.token});
 
   User.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -19,7 +14,7 @@ class User {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final Map<String, dynamic> data = {};
     data['id'] = this.id;
     data['name'] = this.name;
     data['email'] = this.email;

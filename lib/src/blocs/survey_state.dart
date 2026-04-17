@@ -33,8 +33,8 @@ class SurveyValidationBusy extends SurveyState {
 }
 
 class SurveyValidationError extends SurveyState {
-  final int index;
-  final String message;
+  final int? index;
+  final String? message;
 
   SurveyValidationError(this.index, this.message);
   @override
@@ -71,8 +71,8 @@ class SurveySubmitBusyProgress extends SurveyState {
 
   SurveySubmitBusyProgress({
     this.progress = 0,
-    this.current,
-    this.total,
+    this.current = 0,
+    this.total = 0,
   });
   @override
   List<Object> get props => [progress];
@@ -82,7 +82,7 @@ class SurveyPointsUpdated extends SurveyState {
   final int earned;
   final int total;
 
-  SurveyPointsUpdated({this.earned, this.total});
+  SurveyPointsUpdated({this.earned = 0, this.total = 0});
   @override
   List<Object> get props => [earned, total];
 }

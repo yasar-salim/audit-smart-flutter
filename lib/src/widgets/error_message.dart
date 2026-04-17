@@ -3,10 +3,10 @@ import 'package:orison/src/utils/app_config.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ErrorMessage extends StatelessWidget {
-  final String title;
-  final String message;
-  final String buttonTitle;
-  final Function onButtonPressed;
+  final String? title;
+  final String? message;
+  final String? buttonTitle;
+  final VoidCallback? onButtonPressed;
 
   ErrorMessage({
     this.title,
@@ -48,8 +48,7 @@ class ErrorMessage extends StatelessWidget {
         SizedBox(
           height: 15.r,
         ),
-        onButtonPressed != null
-            ? TextButton(
+        TextButton(
                 onPressed: onButtonPressed,
                 child: Text(
                   '$buttonTitle',
@@ -57,8 +56,7 @@ class ErrorMessage extends StatelessWidget {
                     fontSize: 18,
                     color: AppConfig.primaryColor,
                   ),
-                ))
-            : Container(),
+                )),
       ],
     );
   }

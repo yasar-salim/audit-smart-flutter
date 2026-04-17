@@ -3,24 +3,19 @@ import 'package:orison/src/models/survey_response.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'dart:convert';
 
 class DBProvider {
-  static Database _database;
+  static Database? _database;
   static final DBProvider db = DBProvider._();
 
   DBProvider._();
 
   Future<Database> get database async {
-    // If database exists, return database
-    if (_database != null) return _database;
-
-    // If database don't exists, create one
+    if (_database != null) return _database!;
     _database = await initDB();
-
-    return _database;
+    return _database!;
   }
 
   // Create the database and the Content table
@@ -100,7 +95,7 @@ class DBProvider {
 
     await db.transaction((txn) async {
       final batch = txn.batch();
-      for (var question in survey.questions) {
+      for (var question in survey.questions ?? []) {
         Map<String, dynamic> data = {};
         data['id'] = question.id;
         data['survey_id'] = survey.surveyId;
@@ -160,7 +155,7 @@ class DBProvider {
     return list;
   }
 
-  Future<SurveyResponse> getSurveyWithQuestions(int id) async {
+  Future<SurveyResponse?> getSurveyWithQuestions(int id) async {
     final db = await database;
     final res =
         await db.rawQuery('SELECT * FROM Survey WHERE survey_id=?', [id]);
@@ -199,7 +194,7 @@ class DBProvider {
     return res > 0 ? true : false;
   }
 
-  Future<SurveyResponse> getSurveyWithQuestionsForSubmit(int id) async {
+  Future<SurveyResponse?> getSurveyWithQuestionsForSubmit(int id) async {
     final db = await database;
     final res =
         await db.rawQuery('SELECT * FROM Survey WHERE survey_id=?', [id]);

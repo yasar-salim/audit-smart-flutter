@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:orison/src/blocs/user_cubit.dart';
 import 'package:orison/src/utils/app_config.dart';
 import 'package:orison/src/utils/constants.dart';
-import 'package:orison/src/widgets/dashboard_item.dart';
 import 'package:orison/src/widgets/error_message.dart';
 import 'package:orison/src/widgets/loadng.dart';
 import 'package:orison/src/widgets/round_app_button.dart';
-import 'package:orison/src/widgets/survey_item_card.dart';
 import 'package:orison/src/widgets/title.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
@@ -19,7 +16,7 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  UserCubit _userCubit;
+  late UserCubit _userCubit;
 
   @override
   void initState() {
@@ -93,7 +90,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '${state.response.data.name}',
+                                  '${state.response.data?.name}',
                                   style: TextStyle(
                                     fontSize: 20.sp,
                                     color: AppConfig.hintTextColor,
@@ -105,7 +102,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   height: 5,
                                 ),
                                 Text(
-                                  '${state.response.data.email}',
+                                  '${state.response.data?.email}',
                                   style: TextStyle(
                                     fontSize: 14.sp,
                                     color: AppConfig.hintTextColor,

@@ -18,7 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.7.0 <3.0.0"
+  sdk: ">=3.2.3 <4.0.0"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -48,7 +48,7 @@ dependencies:
   google_fonts: ^3.0.1
   validators: ^3.0.0
   flutter_screenutil: ^5.5.3+2
-  combos: ^1.2.0
+  flutter_typeahead: ^5.2.0
   dotted_border: ^2.0.0+3
   image_picker: ^0.8.6
   path_provider: ^2.0.11

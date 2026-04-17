@@ -36,17 +36,17 @@ class AppNavigatorCubit extends Cubit<AppNavigatorState> {
     emit(AppNavigatorInitial());
   }
 
-  routeToSurveyStart({SurveyResponse response}) {
+  routeToSurveyStart({SurveyResponse? response}) {
     emit(AppNavigatorSurveyStart(response));
     emit(AppNavigatorInitial());
   }
 
-  routeToSurveyQuestionnaire({SurveyResponse response}) {
+  routeToSurveyQuestionnaire({SurveyResponse? response}) {
     emit(AppNavigatorSurveyQuestionnaire(response));
     emit(AppNavigatorInitial());
   }
 
-  routeToSurveySubmit({SurveyResponse response}) {
+  routeToSurveySubmit({SurveyResponse? response}) {
     emit(AppNavigatorSurveySubmit(response));
     emit(AppNavigatorInitial());
   }

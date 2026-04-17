@@ -13,7 +13,7 @@ class UserCubit extends Cubit<UserState> {
   Future<void> checkUserLoggedInStatus() async {
     emit(LoggedInStatusCheckInProgress());
     String token = await _repository.getAccessToken();
-    if (token != null && token.isNotEmpty) {
+    if (token.isNotEmpty) {
       emit(RegisteredUser());
     } else {
       Future.delayed(const Duration(seconds: 2), () {
@@ -42,7 +42,7 @@ class UserCubit extends Cubit<UserState> {
     emit(LogoutBusy());
     try {
       SubmitResponse response = await _repository.logout();
-      if (response.status) {
+      if (response.status ?? false) {
         _repository.logoutUser();
         emit(LogoutSuccess());
       } else

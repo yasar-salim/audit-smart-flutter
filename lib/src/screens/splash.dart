@@ -1,10 +1,8 @@
-import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:orison/src/blocs/app_navigator_cubit.dart';
 import 'package:orison/src/blocs/user_cubit.dart';
-import 'package:orison/src/utils/constants.dart';
 
 class SplashScreen extends StatefulWidget {
   @override

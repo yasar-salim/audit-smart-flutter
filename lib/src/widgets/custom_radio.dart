@@ -3,23 +3,26 @@ import 'package:orison/src/utils/app_config.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomRadio extends StatefulWidget {
-  final String value;
-  final String selectedValue;
-  final double size;
-  final double iconSize;
-  final Color selectedColor;
-  final Color selectedIconColor;
-  final ValueChanged<String> onSelect;
+  final String? value;
+  final String? selectedValue;
+  final double? size;
+  final double? iconSize;
+  final Color? selectedColor;
+  final Color? selectedIconColor;
+  final ValueChanged<String?> onSelect;
   final String text;
   final double textFontSize;
 
   CustomRadio(
-      { @required this.onSelect,
-        this.value,
+      {required this.onSelect,
+      this.value,
       this.size,
       this.iconSize,
       this.selectedColor,
-      this.selectedIconColor, this.text='I agree with the above terms.', this.textFontSize = 14, this.selectedValue});
+      this.selectedIconColor,
+      this.text = 'I agree with the above terms.',
+      this.textFontSize = 14,
+      this.selectedValue});
 
   @override
   _CustomRadioState createState() => _CustomRadioState();

@@ -1,14 +1,14 @@
 import 'dart:math';
 
 class SurveyResponse {
-  int status;
-  int surveyId;
-  String siteId;
-  String siteName;
-  int auditTypeId;
-  String auditTypeName;
-  String startDate;
-  List<Questions> questions;
+  int? status;
+  int? surveyId;
+  String? siteId;
+  String? siteName;
+  int? auditTypeId;
+  String? auditTypeName;
+  String? startDate;
+  List<Questions>? questions;
 
   SurveyResponse(
       {this.status,
@@ -23,7 +23,6 @@ class SurveyResponse {
   SurveyResponse.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     surveyId = json['survey_id'];
-
     siteId = json['site_id'];
     siteName = json['site_name'];
     auditTypeId = json['audit_type_id'];
@@ -33,44 +32,40 @@ class SurveyResponse {
     if (json['questions'] != null) {
       questions = <Questions>[];
       json['questions'].forEach((v) {
-        questions.add(new Questions.fromJson(v));
+        questions!.add(Questions.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = {};
     data['status'] = this.status;
     data['survey_id'] = this.surveyId;
-
     data['site_id'] = this.siteId;
     data['site_name'] = this.siteName;
     data['audit_type_id'] = this.auditTypeId;
     data['audit_type_name'] = this.auditTypeName;
     data['start_date'] = this.startDate;
-
-    if (this.questions != null) {
-      data['questions'] = this.questions.map((v) => v.toJson()).toList();
-    }
+    data['questions'] = this.questions?.map((v) => v.toJson()).toList();
     return data;
   }
 }
 
 class Questions {
-  int id;
-  String question;
-  String questionId;
-  int photoRequired;
-  int commentRequired;
-  int answerType;
-  String guidelines;
-  String sampleImage;
-  bool skippable;
-  List<AnsOptions> options;
-  List<Answer> answers;
-  int points;
-  bool gallery;
-  bool visible;
+  int? id;
+  String? question;
+  String? questionId;
+  int? photoRequired;
+  int? commentRequired;
+  int? answerType;
+  String? guidelines;
+  String? sampleImage;
+  bool? skippable;
+  List<AnsOptions>? options;
+  List<Answer>? answers;
+  int? points;
+  bool? gallery;
+  bool? visible;
 
   Questions(
       {this.id,
@@ -98,28 +93,26 @@ class Questions {
     guidelines = json['guidelines'];
     sampleImage = json['sample_image'];
     skippable = json['skippable'];
-
     points = json['points'];
-    gallery = json['gallery'] == 1 ? true : false;
+    gallery = json['gallery'] == 1;
     visible = json['visible'];
 
     if (json['options'] != null) {
       options = <AnsOptions>[];
       json['options'].forEach((v) {
-        options.add(new AnsOptions.fromJson(v));
+        options!.add(AnsOptions.fromJson(v));
       });
     }
-    answers = <Answer>[];
     if (json['answers'] != null) {
       answers = <Answer>[];
       json['answers'].forEach((v) {
-        answers.add(new Answer.fromJson(v));
+        answers!.add(Answer.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = {};
     data['id'] = this.id;
     data['question'] = this.question;
     data['question_id'] = this.questionId;
@@ -129,29 +122,23 @@ class Questions {
     data['guidelines'] = this.guidelines;
     data['sample_image'] = this.sampleImage;
     data['skippable'] = this.skippable;
-
     data['points'] = this.points;
-    data['gallery'] = this.gallery ? 1 : 0;
+    data['gallery'] = (this.gallery ?? false) ? 1 : 0;
     data['visible'] = this.visible;
-
-    if (this.options != null) {
-      data['options'] = this.options.map((v) => v.toJson()).toList();
-    }
-    if (this.answers != null) {
-      data['answers'] = this.answers.map((v) => v.toJson()).toList();
-    }
+    data['options'] = this.options?.map((v) => v.toJson()).toList();
+    data['answers'] = this.answers?.map((v) => v.toJson()).toList();
     return data;
   }
 }
 
 class AnsOptions {
-  int id;
-  int questionId;
-  String option;
-  int photoRequired;
-  int commentRequired;
-  int points;
-  List skippable;
+  int? id;
+  int? questionId;
+  String? option;
+  int? photoRequired;
+  int? commentRequired;
+  int? points;
+  List<dynamic>? skippable;
 
   AnsOptions(
       {this.id,
@@ -169,11 +156,13 @@ class AnsOptions {
     photoRequired = json['photo_required'];
     commentRequired = json['comment_required'];
     points = json['points'];
-    skippable = json['skippable'];
+    skippable = json['skippable'] != null
+        ? List<dynamic>.from(json['skippable'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = {};
     data['id'] = this.id;
     data['question_id'] = this.questionId;
     data['option'] = this.option;
@@ -181,16 +170,15 @@ class AnsOptions {
     data['comment_required'] = this.commentRequired;
     data['points'] = this.points;
     data['skippable'] = this.skippable;
-
     return data;
   }
 }
 
 class Answer {
-  int id;
-  String comment;
-  List<Image> images;
-  int points;
+  int? id;
+  String? comment;
+  List<Image>? images;
+  int? points;
 
   Answer({this.id, this.points, this.comment, this.images});
 
@@ -200,27 +188,25 @@ class Answer {
     if (json['images'] != null) {
       images = <Image>[];
       json['images'].forEach((v) {
-        images.add(new Image.fromJson(v));
+        images!.add(Image.fromJson(v));
       });
     }
     points = json['points'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = {};
     data['id'] = this.id;
     data['comment'] = this.comment;
-    if (this.images != null) {
-      data['images'] = this.images.map((v) => v.toJson()).toList();
-    }
+    data['images'] = this.images?.map((v) => v.toJson()).toList();
     data['points'] = this.points;
     return data;
   }
 }
 
 class Image {
-  String id;
-  String image;
+  String? id;
+  String? image;
 
   Image({this.id, this.image});
 
@@ -230,7 +216,7 @@ class Image {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = {};
     data['id'] = this.id;
     data['image'] = this.image;
     return data;

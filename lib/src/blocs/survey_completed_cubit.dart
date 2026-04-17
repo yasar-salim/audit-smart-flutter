@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:orison/src/models/completed_survey_response.dart';
-import 'package:orison/src/models/survey_response.dart';
 import 'package:orison/src/resources/repository.dart';
 
 part 'survey_completed_state.dart';

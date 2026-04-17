@@ -1,22 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:orison/src/blocs/app_navigator_cubit.dart';
 import 'package:orison/src/models/survey_response.dart';
 import 'package:orison/src/utils/app_config.dart';
-import 'package:orison/src/utils/constants.dart';
 import 'package:orison/src/widgets/round_app_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SurveyItemCard extends StatelessWidget {
-  final String title;
-  final String description;
-  final String buttonText;
-  final SurveyResponse survey;
-  final ValueChanged<int> onDelete;
+  final String? title;
+  final String? description;
+  final String? buttonText;
+  final SurveyResponse? survey;
+  final ValueChanged<int?>? onDelete;
 
   const SurveyItemCard(
-      {Key key,
+      {Key? key,
       this.title,
       this.description,
       this.buttonText,
@@ -27,12 +25,10 @@ class SurveyItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: buttonText != null
-          ? () {
+      onTap: () {
               BlocProvider.of<AppNavigatorCubit>(context)
                   .routeToSurveyQuestionnaire(response: survey);
-            }
-          : null,
+            },
       child: Container(
           margin: EdgeInsets.only(left: 25, right: 25, top: 20, bottom: 2),
           decoration: BoxDecoration(boxShadow: [
@@ -70,8 +66,7 @@ class SurveyItemCard extends StatelessWidget {
                 SizedBox(
                   height: 15,
                 ),
-                buttonText != null
-                    ? Row(
+                Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         mainAxisSize: MainAxisSize.max,
                         children: [
@@ -107,7 +102,7 @@ class SurveyItemCard extends StatelessWidget {
                                         ),
                                         TextButton(
                                           onPressed: () {
-                                            onDelete(survey.surveyId);
+                                            onDelete?.call(survey?.surveyId);
                                             Navigator.of(context,
                                                     rootNavigator: true)
                                                 .pop(
@@ -141,8 +136,7 @@ class SurveyItemCard extends StatelessWidget {
                             ),
                           ),
                         ],
-                      )
-                    : Container(),
+                      ),
               ],
             ),
           )),

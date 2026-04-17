@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:orison/src/blocs/survey_cubit.dart';
 
 class PageTitle extends StatefulWidget {
-  final String title;
-  final String subtitle;
+  final String? title;
+  final String? subtitle;
   final bool showPop;
   final bool showPoints;
-  final String score;
+  final String? score;
   final double fontSize;
 
   const PageTitle(
-      {Key key,
+      {Key? key,
       this.title,
       this.showPop = false,
       this.subtitle,
@@ -65,8 +63,7 @@ class _PageTitleState extends State<PageTitle> {
                   ),
                   textAlign: TextAlign.left,
                 ),
-                widget.subtitle != null
-                    ? Text(
+                Text(
                         '${widget.subtitle}',
                         style: TextStyle(
                           fontSize: 16.sp,
@@ -74,10 +71,6 @@ class _PageTitleState extends State<PageTitle> {
                           fontWeight: FontWeight.w500,
                         ),
                         textAlign: TextAlign.left,
-                      )
-                    : SizedBox(
-                        height: 0,
-                        width: 0,
                       ),
               ],
             ),

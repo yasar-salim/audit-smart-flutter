@@ -14,9 +14,9 @@ class LocationCubit extends Cubit<LocationState> {
     emit(LocationsFetchInProgress());
     try {
       LocationResponse response = await _repository.fetchLocations();
-      if (response != null && response.status==1) {
-        if (response.locations.isNotEmpty)
-          emit(LocationsFetchSuccess(response.locations));
+      if (response.status==1) {
+        if (response.locations?.isNotEmpty ?? false)
+          emit(LocationsFetchSuccess(response.locations!));
         else
           emit(LocationsFetchEmpty());
       } else

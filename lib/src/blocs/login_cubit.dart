@@ -3,7 +3,6 @@ import 'package:equatable/equatable.dart';
 import 'package:orison/src/models/signin_response.dart';
 import 'package:orison/src/models/user.dart';
 import 'package:orison/src/resources/repository.dart';
-import 'package:orison/src/utils/validator.dart';
 import 'package:validators/validators.dart';
 
 part 'login_state.dart';
@@ -13,7 +12,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   final Repository _repository = Repository();
 
-  void validateInputFields({String email, String password}) async {
+  void validateInputFields({String? email, String? password}) async {
     emit(LoginBusy());
     if (validateFields(email: email, password: password)) {
       try {
@@ -22,15 +21,9 @@ class LoginCubit extends Cubit<LoginState> {
           email: email,
           password: password,
         );
-        if (response.status==1) {
-          User user = response.user;
-          if (user != null) {
-              await _repository.saveUser(user);
-              ///Saves user credential, this will keep user session active
-              emit(LoginSuccess(user));
-          } else {
-            emit(LoginError('Login failed!'));
-          }
+        if (response.status == 1) {
+          await _repository.saveUser(response.user!);
+          emit(LoginSuccess(response.user!));
         } else {
           emit(LoginError('Login failed!'));
         }
@@ -42,15 +35,9 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
-  bool validateFields({
-    String email,
-    String password,
-  }) {
-    if (email == null || email.isEmpty || !isEmail(email))
-      return false;
-    if (password == null ||
-        password.isEmpty /*||
-        !Validator.isPasswordCompliant(password)*/) return false;
+  bool validateFields({String? email, String? password}) {
+    if ((email ?? '').isEmpty || !isEmail(email ?? '')) return false;
+    if ((password ?? '').isEmpty) return false;
     return true;
   }
 }

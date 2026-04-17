@@ -14,11 +14,8 @@ class SurveyProcessingCubit extends Cubit<SurveyProcessingState> {
     try {
       List<SurveyResponse> response =
           await _repository.getAllProcessingSurveys();
-      if (response != null) {
-        emit(SurveyProcessingSuccess(response));
-      } else
-        emit(SurveyProcessingError());
-    } catch (_) {
+      emit(SurveyProcessingSuccess(response));
+        } catch (_) {
       // print(_.toString());
       emit(SurveyProcessingError());
     }

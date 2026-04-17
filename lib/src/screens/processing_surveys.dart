@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:orison/src/blocs/survey_processing_cubit.dart';
-import 'package:orison/src/utils/app_config.dart';
-import 'package:orison/src/widgets/dashboard_item.dart';
 import 'package:orison/src/widgets/error_message.dart';
 import 'package:orison/src/widgets/loadng.dart';
 import 'package:orison/src/widgets/survey_item_card.dart';
@@ -17,7 +14,7 @@ class ProcessingSurveysScreen extends StatefulWidget {
 }
 
 class _ProcessingSurveysScreenState extends State<ProcessingSurveysScreen> {
-  SurveyProcessingCubit _surveyProcessingCubit;
+  late SurveyProcessingCubit _surveyProcessingCubit;
 
   @override
   void initState() {
@@ -81,7 +78,7 @@ class _ProcessingSurveysScreenState extends State<ProcessingSurveysScreen> {
                                 buttonText: 'RESUME',
                                 survey: state.response[index],
                                 onDelete: (id) {
-                                  _surveyProcessingCubit.deleteSurvey(id);
+                                  _surveyProcessingCubit.deleteSurvey(id!);
                                 },
                               );
                             },

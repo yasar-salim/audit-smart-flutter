@@ -13,13 +13,13 @@ import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart';
 
 class ImagePickerWidget extends StatefulWidget {
-  final ValueChanged<List<s.Image>> onSelect;
-  final List<s.Image> selectedFile;
-  final bool enableGallery;
+  final ValueChanged<List<s.Image>>? onSelect;
+  final List<s.Image>? selectedFile;
+  final bool? enableGallery;
   final bool isRequired;
 
   const ImagePickerWidget(
-      {Key key,
+      {Key? key,
       this.onSelect,
       this.selectedFile,
       this.enableGallery,
@@ -32,11 +32,11 @@ class ImagePickerWidget extends StatefulWidget {
 
 class _ImagePickerWidgetState extends State<ImagePickerWidget> {
   final _picker = ImagePicker();
-  List<s.Image> selectedImage;
+  List<s.Image> selectedImage = [];
 
   @override
   void initState() {
-    selectedImage = widget.selectedFile;
+    selectedImage = widget.selectedFile ?? [];
     super.initState();
   }
 
@@ -44,7 +44,7 @@ class _ImagePickerWidgetState extends State<ImagePickerWidget> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        selectedImage != null && selectedImage.length > 0
+        selectedImage.length > 0
             ? _imagesList()
             : Container(),
         GestureDetector(
@@ -53,7 +53,7 @@ class _ImagePickerWidgetState extends State<ImagePickerWidget> {
             if (Platform.isWindows) {
               _showPickDialog(context);
             } else {
-              if (widget.enableGallery)
+              if (widget.enableGallery ?? false)
                 _showPickDialog(context);
               else
                 _pickFromCamera();
@@ -64,17 +64,17 @@ class _ImagePickerWidgetState extends State<ImagePickerWidget> {
             dashPattern: [8, 4],
             color: widget.isRequired ? Colors.red : Colors.grey.shade400,
             radius: Radius.circular(
-                selectedImage != null && selectedImage.length > 0 ? 32 : 16),
+                selectedImage.length > 0 ? 32 : 16),
             padding: EdgeInsets.all(6),
             child: ClipRRect(
               borderRadius: BorderRadius.all(Radius.circular(1)),
               child: Container(
-                height: selectedImage != null && selectedImage.length > 0
+                height: selectedImage.length > 0
                     ? 30
                     : 120,
                 padding: EdgeInsets.all(3),
                 width: double.infinity,
-                child: selectedImage != null && selectedImage.length > 0
+                child: selectedImage.length > 0
                     ? Row(
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -149,7 +149,7 @@ class _ImagePickerWidgetState extends State<ImagePickerWidget> {
                           setState(() {
                             selectedImage.removeAt(index);
                           });
-                          widget.onSelect(selectedImage);
+                          widget.onSelect?.call(selectedImage);
                         },
                         child: Container(
                             padding: EdgeInsets.all(2),
@@ -261,37 +261,30 @@ class _ImagePickerWidgetState extends State<ImagePickerWidget> {
   }
 
   _pickImage(String source) async {
-    FilePickerResult result = await FilePicker.platform.pickFiles(
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
         allowMultiple: true, type: FileType.image, allowCompression: true);
+    if (result == null) return;
 
-    if (result != null) {
-      List<File> files = result.paths.map((path) => File(path)).toList();
+    List<File> files = result.paths.whereType<String>().map((path) => File(path)).toList();
 
-      final Directory directory = await getApplicationDocumentsDirectory();
-      final String path = directory.path;
+    final Directory directory = await getApplicationDocumentsDirectory();
+    final String path = directory.path;
 
-      for (File file in files) {
-        var fileName = basename(file.path);
-        File newFile = File(file.path);
-        final File localImage = await newFile.copy(
-            '$path/${DateTime.now().millisecondsSinceEpoch.toString()}_$fileName');
-        if (selectedImage == null) selectedImage = [];
-        selectedImage.add(s.Image(id: "", image: localImage.path));
-      }
+    for (File file in files) {
+      var fileName = basename(file.path);
+      File newFile = File(file.path);
+      final File localImage = await newFile.copy(
+          '$path/${DateTime.now().millisecondsSinceEpoch.toString()}_$fileName');
+      selectedImage.add(s.Image(id: "", image: localImage.path));
     }
-
-    setState(() {
-      selectedImage = selectedImage;
-    });
-
-    widget.onSelect(selectedImage);
+  
+    setState(() {});
+    widget.onSelect?.call(selectedImage);
   }
 
   _pickFromCamera() async {
-    print('picking image from camera');
-    XFile image =
+    XFile? image =
         await _picker.pickImage(source: ImageSource.camera, imageQuality: 60);
-
     if (image == null) return;
 
     final Directory directory = await getApplicationDocumentsDirectory();
@@ -299,11 +292,9 @@ class _ImagePickerWidgetState extends State<ImagePickerWidget> {
     var fileName = basename(image.path);
     File file = File(image.path);
     final File localImage = await file.copy('$path/$fileName');
-    if (selectedImage == null) selectedImage = [];
     setState(() {
       selectedImage.add(s.Image(id: "", image: localImage.path));
     });
-    // print('picked image from camera');
-    widget.onSelect(selectedImage);
+    widget.onSelect?.call(selectedImage);
   }
 }

@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:orison/src/models/audit_type_response.dart';
 import 'package:orison/src/models/completed_survey_response.dart';
 import 'package:orison/src/models/location_response.dart';
@@ -19,22 +18,21 @@ class Repository {
   final _dbProvider =  DBProvider.db;
 
   ///Shared Preferences
-  Future<bool> saveAccessToken(String accessToken) =>
+  Future<bool> saveAccessToken(String? accessToken) =>
       _sharedPreferenceProvider.saveAccessToken(accessToken: accessToken);
 
   Future<String> getAccessToken() => _sharedPreferenceProvider.getAccessToken();
 
-  Future<bool> saveUserId(int id) => _sharedPreferenceProvider.saveUserId(id);
+  Future<bool> saveUserId(int? id) => _sharedPreferenceProvider.saveUserId(id);
 
   Future<int> getUserId() => _sharedPreferenceProvider.getUserId();
 
-  Future<bool> saveUserName(String name) =>
+  Future<bool> saveUserName(String? name) =>
       _sharedPreferenceProvider.saveUserName(name);
 
   Future<String> getUserName() => _sharedPreferenceProvider.getUserName();
 
-
-  Future<bool> saveUserMail(String mail) =>
+  Future<bool> saveUserMail(String? mail) =>
       _sharedPreferenceProvider.saveUserMail(mail);
 
   Future<String> getUserMail() => _sharedPreferenceProvider.getUserMail();
@@ -70,28 +68,20 @@ class Repository {
       _apiProviderProfile.fetchAuditTypes();
 
 
-  Future<SignInResponse> signIn({String email, String password}) =>
-      _apiProviderProfile.signIn(
-        email: email,
-        password: password,
-      );
+  Future<SignInResponse> signIn({String? email, String? password}) =>
+      _apiProviderProfile.signIn(email: email, password: password);
 
-
-  Future<SurveyResponse> createSurvey({Location location, AuditType auditType}) =>
-      _apiProviderProfile.createSurvey(location: location,auditType: auditType);
-
-
+  Future<SurveyResponse> createSurvey({Location? location, AuditType? auditType}) =>
+      _apiProviderProfile.createSurvey(location: location, auditType: auditType);
 
   Future<SubmitResponse> submitAnswer(
-      {int surveyId, Questions question, Function onProgress}) async {
+      {int? surveyId, Questions? question, Function? onProgress}) async {
     return _apiProviderProfile.submitAnswer(
-      surveyId: surveyId, question: question,onProgress: onProgress);
+        surveyId: surveyId, question: question, onProgress: onProgress);
   }
 
-  Future<SubmitResponse> completeSurvey(
-      {int surveyId}) async {
-    return _apiProviderProfile.completeSurvey(
-        surveyId: surveyId);
+  Future<SubmitResponse> completeSurvey({int? surveyId}) async {
+    return _apiProviderProfile.completeSurvey(surveyId: surveyId);
   }
 
   Future<CompletedSurveyResponse> getAllCompletedSurveys() =>
@@ -108,24 +98,23 @@ class Repository {
   }
 
   /// local database
-  Future<bool> saveSurvey({SurveyResponse surveyResponse}) async {
-    return DBProvider.db.createSurvey(surveyResponse);
+  Future<bool> saveSurvey({SurveyResponse? surveyResponse}) async {
+    return DBProvider.db.createSurvey(surveyResponse!);
   }
 
   Future<List<SurveyResponse>> getAllProcessingSurveys() async {
     return DBProvider.db.getAllSurveys();
   }
 
-  Future<SurveyResponse> getSurveyWithQuestions(int id) async {
+  Future<SurveyResponse?> getSurveyWithQuestions(int id) async {
     return DBProvider.db.getSurveyWithQuestions(id);
   }
 
-  Future<bool> updateQuestion(int id,Questions question) async {
+  Future<bool> updateQuestion(int id, Questions question) async {
     return DBProvider.db.updateQuestion(id, question);
   }
 
-
-  Future<SurveyResponse> getSurveyWithQuestionsForSubmit(int id) async {
+  Future<SurveyResponse?> getSurveyWithQuestionsForSubmit(int id) async {
     return DBProvider.db.getSurveyWithQuestionsForSubmit(id);
   }
 

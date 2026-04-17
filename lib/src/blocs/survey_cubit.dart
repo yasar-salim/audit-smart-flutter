@@ -11,16 +11,16 @@ class SurveyCubit extends Cubit<SurveyState> {
 
   final Repository _repository = Repository();
 
-  Future<void> getSurveyWithQuestions(id) async {
+  Future<void> getSurveyWithQuestions(int id) async {
     emit(SurveyBusy());
     try {
-      SurveyResponse response = await _repository.getSurveyWithQuestions(id);
+      SurveyResponse? response = await _repository.getSurveyWithQuestions(id);
       if (response != null) {
         emit(SurveySuccess(response));
-      } else
+      } else {
         emit(SurveyError());
+      }
     } catch (_) {
-      // print(_.toString());
       emit(SurveyError());
     }
   }
@@ -29,35 +29,40 @@ class SurveyCubit extends Cubit<SurveyState> {
     await _repository.updateQuestion(id, question);
   }
 
-  Future<void> validateSurvey(id) async {
+  Future<void> validateSurvey(int id) async {
     emit(SurveyValidationBusy());
     try {
       bool valid = true;
-      SurveyResponse response = await _repository.getSurveyWithQuestions(id);
-      for (int index = 0; index < response.questions.length; index++) {
-        if (response.questions[index].visible == true) {
-          // print(response.questions[index].toJson());
-          if (response.questions[index].answers.length > 0) {
-            for (var answer in response.questions[index].answers) {
-              AnsOptions option = response.questions[index].options
-                  .firstWhere((element) => element.id == answer.id);
+      SurveyResponse? response = await _repository.getSurveyWithQuestions(id);
+      if (response == null) {
+        emit(SurveyValidationError(null, "Survey not found"));
+        return;
+      }
+      final questions = response.questions ?? [];
+      for (int index = 0; index < questions.length; index++) {
+        if (questions[index].visible == true) {
+          final answers = questions[index].answers ?? [];
+          if (answers.isNotEmpty) {
+            final options = questions[index].options ?? [];
+            for (var answer in answers) {
+              AnsOptions option =
+                  options.firstWhere((element) => element.id == answer.id);
               if (option.photoRequired == 1 && answer.images == null) {
                 emit(SurveyValidationError(index,
-                    "${response.questions[index].questionId}, for option '${option.option}' photo is required."));
+                    "${questions[index].questionId}, for option '${option.option}' photo is required."));
                 valid = false;
                 break;
               }
-              if (option.commentRequired == 1 &&
-                  (answer.comment == null || answer.comment == "")) {
+              if (option.commentRequired == 1 && (answer.comment == "")) {
                 emit(SurveyValidationError(index,
-                    "${response.questions[index].questionId}, for option '${option.option}' comment is required."));
+                    "${questions[index].questionId}, for option '${option.option}' comment is required."));
                 valid = false;
                 break;
               }
             }
           } else {
             emit(SurveyValidationError(index,
-                "${response.questions[index].questionId} is unanswered. all the questions should be answered."));
+                "${questions[index].questionId} is unanswered. all the questions should be answered."));
             valid = false;
             break;
           }
@@ -70,28 +75,31 @@ class SurveyCubit extends Cubit<SurveyState> {
     }
   }
 
-  Future<void> submitSurvey(id) async {
+  Future<void> submitSurvey(int id) async {
     emit(SurveySubmitBusy());
     try {
       bool success = true;
-      SurveyResponse response =
+      SurveyResponse? response =
           await _repository.getSurveyWithQuestionsForSubmit(id);
-      // print(response.questions.length);
-      if (response.questions.length > 0) {
-        for (int index = 0; index < response.questions.length; index++) {
-          // api call for submit
+      if (response == null) {
+        emit(SurveySubmitError());
+        return;
+      }
+      final questions = response.questions ?? [];
+      if (questions.isNotEmpty) {
+        for (int index = 0; index < questions.length; index++) {
           SubmitResponse responseSubmit = await _repository.submitAnswer(
               surveyId: id,
-              question: response.questions[index],
+              question: questions[index],
               onProgress: (progress) {
                 emitUploadProgress(
                     progress: progress,
-                    total: response.questions.length,
+                    total: questions.length,
                     current: index);
               });
-          if (responseSubmit.status)
-            _repository.updateQuestionSubmitted(id, response.questions[index]);
-          else {
+          if (responseSubmit.status ?? false) {
+            _repository.updateQuestionSubmitted(id, questions[index]);
+          } else {
             emit(SurveySubmitError());
             success = false;
             break;
@@ -100,23 +108,21 @@ class SurveyCubit extends Cubit<SurveyState> {
         if (success) {
           SubmitResponse responseComplete =
               await _repository.completeSurvey(surveyId: id);
-          if (responseComplete.status) {
+          if (responseComplete.status ?? false) {
             await _repository.deleteSurvey(id);
             emit(SurveySubmitSuccess());
           } else {
             emit(SurveySubmitError());
-            success = false;
           }
         }
       } else {
         SubmitResponse responseComplete =
             await _repository.completeSurvey(surveyId: id);
-        if (responseComplete.status) {
+        if (responseComplete.status ?? false) {
           await _repository.deleteSurvey(id);
           emit(SurveySubmitSuccess());
         } else {
           emit(SurveySubmitError());
-          success = false;
         }
       }
     } catch (_) {
@@ -125,27 +131,25 @@ class SurveyCubit extends Cubit<SurveyState> {
     }
   }
 
-  void emitUploadProgress({int progress, int current, int total}) {
+  void emitUploadProgress({int? progress, int? current, int? total}) {
     emit(SurveySubmitBusyProgress(
-        progress: progress, current: current, total: total));
+        progress: progress ?? 0, current: current ?? 0, total: total ?? 0));
   }
 
   Future<void> calculatePoints(SurveyResponse response) async {
-    // print('inside calculate points');
-    // print(response.questions.first.toJson().toString());
-    // print(response.questions.first.options.last.points);
-    int total = response.questions
+    final questions = response.questions ?? [];
+    int total = questions
         .map<int>((m) =>
-            m.answers.length > 0 ? (m.visible == true ? m.points : 0) : 0)
-        .reduce((a, b) => a + b);
+            (m.answers?.isNotEmpty ?? false) ? (m.visible == true ? (m.points ?? 0) : 0) : 0)
+        .fold(0, (a, b) => a + b);
 
-    int earned = response.questions
-        .map<int>((m) => m.answers.length > 0
-            ? m.answers
-                .map<int>((e) => (m.visible == true ? e.points : 0))
-                .reduce((c, d) => c + d)
+    int earned = questions
+        .map<int>((m) => (m.answers?.isNotEmpty ?? false)
+            ? (m.answers ?? [])
+                .map<int>((e) => (m.visible == true ? (e.points ?? 0) : 0))
+                .fold(0, (c, d) => c + d)
             : 0)
-        .reduce((a, b) => a + b);
+        .fold(0, (a, b) => a + b);
 
     // print(total.toString() + "/" + earned.toString());
     emit(SurveyPointsUpdated(total: total, earned: earned));
@@ -165,18 +169,19 @@ class SurveyCubit extends Cubit<SurveyState> {
       int total, int earned, SurveyResponse survey) async {
     // print("update" + ((earned - dec) + inc).toString());
 
-    total = survey.questions
+    final questions = survey.questions ?? [];
+    total = questions
         .map<int>((m) =>
-            m.answers.length > 0 ? (m.visible == true ? m.points : 0) : 0)
-        .reduce((a, b) => a + b);
+            (m.answers?.isNotEmpty ?? false) ? (m.visible == true ? (m.points ?? 0) : 0) : 0)
+        .fold(0, (a, b) => a + b);
 
-    earned = survey.questions
-        .map<int>((m) => m.answers.length > 0
-            ? m.answers
-                .map<int>((e) => (m.visible == true ? e.points : 0))
-                .reduce((c, d) => c + d)
+    earned = questions
+        .map<int>((m) => (m.answers?.isNotEmpty ?? false)
+            ? (m.answers ?? [])
+                .map<int>((e) => (m.visible == true ? (e.points ?? 0) : 0))
+                .fold(0, (c, d) => c + d)
             : 0)
-        .reduce((a, b) => a + b);
+        .fold(0, (a, b) => a + b);
 
     emit(SurveyPointsUpdated(total: total, earned: earned));
   }

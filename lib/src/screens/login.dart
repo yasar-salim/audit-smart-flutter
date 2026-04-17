@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:orison/src/blocs/app_navigator_cubit.dart';
 import 'package:orison/src/blocs/login_cubit.dart';
 import 'package:orison/src/utils/app_config.dart';
-import 'package:orison/src/utils/constants.dart';
 import 'package:orison/src/widgets/round_app_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -13,9 +12,9 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  LoginCubit _loginCubit;
-  TextEditingController _textEditingControllerPassword;
-  TextEditingController _textEditingControllerEmail;
+  late LoginCubit _loginCubit;
+  late TextEditingController _textEditingControllerPassword;
+  late TextEditingController _textEditingControllerEmail;
 
   bool isObscure = true;
 

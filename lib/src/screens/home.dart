@@ -2,13 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:orison/src/blocs/app_navigator_cubit.dart';
-import 'package:orison/src/screens/coming_soon.dart';
 import 'package:orison/src/screens/completed_surveys.dart';
 import 'package:orison/src/screens/index.dart';
 import 'package:orison/src/screens/new_surveys.dart';
-import 'package:orison/src/screens/processing_surveys.dart';
 import 'package:orison/src/screens/profile.dart';
-import 'package:orison/src/screens/survey_questionnaire.dart';
 import 'package:orison/src/utils/app_config.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -22,7 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Widget _child;
+    Widget _child = Container();
     switch (_currentTabIndex) {
       case 0:
         _child = IndexScreen();
@@ -155,7 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   BottomNavigationBarItem _bottomNavigationBarItem(
-      {String svgImagePath, String label, bool selected}) {
+      {required String svgImagePath, required String label, required bool selected}) {
     return BottomNavigationBarItem(
         icon: Container(
           height: 43.w,

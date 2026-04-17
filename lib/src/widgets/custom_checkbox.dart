@@ -3,22 +3,24 @@ import 'package:orison/src/utils/app_config.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomCheckbox extends StatefulWidget {
-  final bool isChecked;
-  final double size;
-  final double iconSize;
-  final Color selectedColor;
-  final Color selectedIconColor;
+  final bool? isChecked;
+  final double? size;
+  final double? iconSize;
+  final Color? selectedColor;
+  final Color? selectedIconColor;
   final ValueChanged<bool> onSelect;
   final String text;
   final double textFontSize;
 
   CustomCheckbox(
-      { @required this.onSelect,
-        this.isChecked,
+      {required this.onSelect,
+      this.isChecked,
       this.size,
       this.iconSize,
       this.selectedColor,
-      this.selectedIconColor, this.text='I agree with the above terms.', this.textFontSize = 14});
+      this.selectedIconColor,
+      this.text = 'I agree with the above terms.',
+      this.textFontSize = 14});
 
   @override
   _CustomCheckboxState createState() => _CustomCheckboxState();

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:orison/src/utils/app_config.dart';
-import 'package:orison/src/widgets/dashboard_item.dart';
 import 'package:orison/src/widgets/round_app_button.dart';
 import 'package:orison/src/widgets/title.dart';
 

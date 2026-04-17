@@ -1,6 +1,6 @@
 class CompletedSurveyResponse {
-  int status;
-  List<Surveys> surveys;
+  int? status;
+  List<Surveys>? surveys;
 
   CompletedSurveyResponse({this.status, this.surveys});
 
@@ -9,27 +9,25 @@ class CompletedSurveyResponse {
     if (json['surveys'] != null) {
       surveys = <Surveys>[];
       json['surveys'].forEach((v) {
-        surveys.add(new Surveys.fromJson(v));
+        surveys!.add(Surveys.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = {};
     data['status'] = this.status;
-    if (this.surveys != null) {
-      data['surveys'] = this.surveys.map((v) => v.toJson()).toList();
-    }
+    data['surveys'] = this.surveys?.map((v) => v.toJson()).toList();
     return data;
   }
 }
 
 class Surveys {
-  int id;
-  String surveyid;
-  String siteid;
-  String name;
-  String updatedAt;
+  int? id;
+  String? surveyid;
+  String? siteid;
+  String? name;
+  String? updatedAt;
 
   Surveys({this.id, this.surveyid, this.siteid, this.name, this.updatedAt});
 
@@ -42,7 +40,7 @@ class Surveys {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = {};
     data['id'] = this.id;
     data['surveyid'] = this.surveyid;
     data['siteid'] = this.siteid;

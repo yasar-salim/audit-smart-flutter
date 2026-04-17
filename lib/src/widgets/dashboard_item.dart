@@ -4,11 +4,11 @@ import 'package:orison/src/utils/app_config.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DashboardItem extends StatelessWidget {
-  final String svgPath;
-  final String title;
-  final Function onPressed;
+  final String? svgPath;
+  final String? title;
+  final VoidCallback? onPressed;
 
-  const DashboardItem({Key key, this.svgPath, this.title, this.onPressed}) : super(key: key);
+  const DashboardItem({Key? key, this.svgPath, this.title, this.onPressed}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

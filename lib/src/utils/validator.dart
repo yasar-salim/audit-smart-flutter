@@ -52,7 +52,7 @@ class Validator {
   }
 
   static bool isPasswordCompliant(String password, [int minLength = 6]) {
-    if (password == null || password.isEmpty) {
+    if (password.isEmpty) {
       return false;
     }
     if (password.contains(' ')) {

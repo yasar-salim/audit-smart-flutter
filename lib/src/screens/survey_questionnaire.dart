@@ -12,25 +12,24 @@ import 'package:orison/src/widgets/question_multiple.dart';
 import 'package:orison/src/widgets/question_single.dart';
 import 'package:orison/src/widgets/round_app_button.dart';
 import 'package:orison/src/widgets/title.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 class SurveyQuestionnaire extends StatefulWidget {
   static const String routeName = Constants.SURVEY_QUESTIONNAIRE;
-  final SurveyResponse surveyResponse;
+  final SurveyResponse? surveyResponse;
 
-  const SurveyQuestionnaire({Key key, this.surveyResponse}) : super(key: key);
+  const SurveyQuestionnaire({Key? key, this.surveyResponse}) : super(key: key);
 
   @override
   _SurveyQuestionnaireState createState() => _SurveyQuestionnaireState();
 }
 
 class _SurveyQuestionnaireState extends State<SurveyQuestionnaire> {
-  SurveyCubit _surveyCubit;
-  SurveyResponse survey;
-  AutoScrollController controller;
+  late SurveyCubit _surveyCubit;
+  SurveyResponse? survey;
+  late AutoScrollController controller;
 
-  ScrollController _scrollViewController;
+  late ScrollController _scrollViewController;
   bool _showAppbar = true;
   bool isScrollingDown = false;
   bool isBottom = false;
@@ -43,7 +42,7 @@ class _SurveyQuestionnaireState extends State<SurveyQuestionnaire> {
   @override
   void initState() {
     _surveyCubit = BlocProvider.of<SurveyCubit>(context);
-    _surveyCubit.getSurveyWithQuestions(widget.surveyResponse.surveyId);
+    _surveyCubit.getSurveyWithQuestions(widget.surveyResponse!.surveyId!);
     controller = AutoScrollController(
         viewportBoundaryGetter: () =>
             Rect.fromLTRB(0, 0, 0, MediaQuery.of(context).padding.bottom),
@@ -110,10 +109,10 @@ class _SurveyQuestionnaireState extends State<SurveyQuestionnaire> {
                   return Container(
                     padding: EdgeInsets.only(top: 10),
                     child: PageTitle(
-                      title: 'Audit #${widget.surveyResponse.surveyId}',
+                      title: 'Audit #${widget.surveyResponse?.surveyId}',
                       fontSize: 26,
                       subtitle:
-                          'Site ID: ${widget.surveyResponse.siteId}\nAudit Type: ${widget.surveyResponse.auditTypeName}\nLocation: ${widget.surveyResponse.siteName}',
+                          'Site ID: ${widget.surveyResponse?.siteId}\nAudit Type: ${widget.surveyResponse?.auditTypeName}\nLocation: ${widget.surveyResponse?.siteName}',
                       showPoints: true,
                       showPop: _showAppbar ? true : false,
                       // points: earned.toString() + "/" + total.toString(),
@@ -146,16 +145,15 @@ class _SurveyQuestionnaireState extends State<SurveyQuestionnaire> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
-                                  state.message,
+                                  state.message ?? '',
                                   style: TextStyle(color: AppConfig.white),
                                 ),
                                 backgroundColor: AppConfig.primaryColor,
                               ),
                             );
                             // print(state.index);
-                            if (state.index != null)
-                              controller.scrollToIndex(state.index,
-                                  preferPosition: AutoScrollPosition.begin);
+                            controller.scrollToIndex(state.index ?? 0,
+                                preferPosition: AutoScrollPosition.begin);
                           }
 
                           if (state is SurveyValidationSuccess) {
@@ -170,183 +168,181 @@ class _SurveyQuestionnaireState extends State<SurveyQuestionnaire> {
                                 survey = state.response;
                                 _surveyCubit.calculatePoints(state.response);
                               }
-                              if (survey != null) {
-                                return ListView.builder(
-                                  itemCount: survey.questions.length,
-                                  physics: NeverScrollableScrollPhysics(),
-                                  addAutomaticKeepAlives: false,
-                                  addRepaintBoundaries: false,
-                                  shrinkWrap: true,
-                                  itemBuilder: (context, index) {
-                                    // print(
-                                    //     "${survey.questions[index].questionId}" +
-                                    //         survey.questions[index].gallery
-                                    //             .toString());
+                              return ListView.builder(
+                                itemCount: survey?.questions?.length ?? 0,
+                                physics: NeverScrollableScrollPhysics(),
+                                addAutomaticKeepAlives: false,
+                                addRepaintBoundaries: false,
+                                shrinkWrap: true,
+                                itemBuilder: (context, index) {
+                                  // print(
+                                  //     "${survey.questions[index].questionId}" +
+                                  //         survey.questions[index].gallery
+                                  //             .toString());
 
-                                    // checking for hidden questions start
+                                  // checking for hidden questions start
 
-                                    if (hideArray.contains(
-                                        survey.questions[index].questionId)) {
-                                      survey.questions[index].visible = false;
-                                      survey.questions[index].answers = [];
-                                      _surveyCubit.updateQuestion(
-                                          survey.surveyId,
-                                          survey.questions[index]);
-                                    }
-                                    // checking for hidden questions ends
+                                  if (hideArray.contains(
+                                      survey!.questions![index].questionId)) {
+                                    survey!.questions![index].visible = false;
+                                    survey!.questions![index].answers = [];
+                                    _surveyCubit.updateQuestion(
+                                        survey!.surveyId!,
+                                        survey!.questions![index]);
+                                  }
+                                  // checking for hidden questions ends
 
-                                    if (survey.questions[index].answerType ==
-                                        1) {
-                                      return Visibility(
-                                        visible:
-                                            survey.questions[index].visible,
-                                        child: AutoScrollTag(
-                                            key: ValueKey(index),
-                                            controller: controller,
-                                            index: index,
-                                            child: QuestionSingle(
+                                  if (survey!.questions![index].answerType ==
+                                      1) {
+                                    return Visibility(
+                                      visible:
+                                          survey!.questions![index].visible ?? true,
+                                      child: AutoScrollTag(
+                                          key: ValueKey(index),
+                                          controller: controller,
+                                          index: index,
+                                          child: QuestionSingle(
+                                            survey: survey,
+                                            question: survey!.questions![index],
+                                            surveyId: survey!.surveyId,
+                                            onOptionClick:
+                                                (allOptions, selectedOption) {
+                                              if (survey!.questions![index]
+                                                  .skippable == true) {
+                                                List allSkippable = (survey!
+                                                    .questions![index].options ?? [])
+                                                    .map((option) =>
+                                                        option.skippable ?? [])
+                                                    .toList()
+                                                    .expand(
+                                                        (element) => element)
+                                                    .toList();
+
+                                                print(
+                                                    'selectedOption.skippable');
+                                                print(
+                                                    selectedOption?.skippable);
+
+                                                if ((selectedOption
+                                                        ?.skippable?.length ?? 0) ==
+                                                    0) {
+                                                  for (var qId
+                                                      in allSkippable) {
+                                                    final skipedQuestionIndex =
+                                                        survey!.questions!
+                                                            .indexWhere(
+                                                                (question) =>
+                                                                    question
+                                                                        .questionId ==
+                                                                    qId);
+
+                                                    survey!
+                                                        .questions![
+                                                            skipedQuestionIndex]
+                                                        .visible = true;
+                                                    _surveyCubit.updateQuestion(
+                                                        survey!.surveyId!,
+                                                        survey!.questions![
+                                                            skipedQuestionIndex]);
+                                                  }
+
+                                                  hideArray = selectedOption
+                                                      ?.skippable ?? [];
+                                                  setState(() {});
+                                                } else {
+                                                  hideArray = selectedOption
+                                                      ?.skippable ?? [];
+                                                  setState(() {});
+                                                }
+
+                                                // print(hideArray);
+                                              }
+                                            },
+                                          )),
+                                    );
+                                  } else {
+                                    return Visibility(
+                                      visible:
+                                          survey!.questions![index].visible ?? true,
+                                      child: AutoScrollTag(
+                                          key: ValueKey(index),
+                                          controller: controller,
+                                          index: index,
+                                          child: QuestionMultiple(
                                               survey: survey,
-                                              question: survey.questions[index],
-                                              surveyId: survey.surveyId,
-                                              onOptionClick:
-                                                  (allOptions, selectedOption) {
-                                                if (survey.questions[index]
-                                                    .skippable) {
-                                                  List allSkippable = survey
-                                                      .questions[index].options
+                                              question:
+                                                  survey!.questions![index],
+                                              surveyId: survey!.surveyId,
+                                              onOptionClick: (allOptions,
+                                                  selectedOptions) {
+                                                if (survey!.questions![index]
+                                                    .skippable == true) {
+                                                  List allSkippable = (survey!
+                                                      .questions![index]
+                                                      .options ?? [])
                                                       .map((option) =>
-                                                          option.skippable)
+                                                          option.skippable ?? [])
                                                       .toList()
-                                                      .expand(
-                                                          (element) => element)
+                                                      .expand((element) =>
+                                                          element)
                                                       .toList();
 
-                                                  print(
-                                                      'selectedOption.skippable');
-                                                  print(
-                                                      selectedOption.skippable);
+                                                  List
+                                                      skippableAsPerSelection =
+                                                      selectedOptions
+                                                          .map((selectedOption) =>
+                                                              selectedOption
+                                                                  .skippable ?? [])
+                                                          .toList()
+                                                          .expand((element) =>
+                                                              element)
+                                                          .toList();
 
-                                                  if (selectedOption
-                                                          .skippable.length ==
+                                                  print(
+                                                      'skippableAsPerSelection');
+                                                  print(
+                                                      skippableAsPerSelection);
+
+                                                  if (skippableAsPerSelection
+                                                          .length ==
                                                       0) {
                                                     for (var qId
                                                         in allSkippable) {
                                                       final skipedQuestionIndex =
-                                                          survey.questions
+                                                          survey!.questions!
                                                               .indexWhere(
                                                                   (question) =>
                                                                       question
                                                                           .questionId ==
                                                                       qId);
 
-                                                      survey
-                                                          .questions[
+                                                      survey!
+                                                          .questions![
                                                               skipedQuestionIndex]
                                                           .visible = true;
                                                       _surveyCubit.updateQuestion(
-                                                          survey.surveyId,
-                                                          survey.questions[
+                                                          survey!.surveyId!,
+                                                          survey!.questions![
                                                               skipedQuestionIndex]);
                                                     }
 
-                                                    hideArray = selectedOption
-                                                        .skippable;
+                                                    hideArray =
+                                                        skippableAsPerSelection;
                                                     setState(() {});
                                                   } else {
-                                                    hideArray = selectedOption
-                                                        .skippable;
+                                                    hideArray =
+                                                        skippableAsPerSelection;
                                                     setState(() {});
                                                   }
 
                                                   // print(hideArray);
                                                 }
-                                              },
-                                            )),
-                                      );
-                                    } else {
-                                      return Visibility(
-                                        visible:
-                                            survey.questions[index].visible,
-                                        child: AutoScrollTag(
-                                            key: ValueKey(index),
-                                            controller: controller,
-                                            index: index,
-                                            child: QuestionMultiple(
-                                                survey: survey,
-                                                question:
-                                                    survey.questions[index],
-                                                surveyId: survey.surveyId,
-                                                onOptionClick: (allOptions,
-                                                    selectedOptions) {
-                                                  if (survey.questions[index]
-                                                      .skippable) {
-                                                    List allSkippable = survey
-                                                        .questions[index]
-                                                        .options
-                                                        .map((option) =>
-                                                            option.skippable)
-                                                        .toList()
-                                                        .expand((element) =>
-                                                            element)
-                                                        .toList();
-
-                                                    List
-                                                        skippableAsPerSelection =
-                                                        selectedOptions
-                                                            .map((selectedOption) =>
-                                                                selectedOption
-                                                                    .skippable)
-                                                            .toList()
-                                                            .expand((element) =>
-                                                                element)
-                                                            .toList();
-
-                                                    print(
-                                                        'skippableAsPerSelection');
-                                                    print(
-                                                        skippableAsPerSelection);
-
-                                                    if (skippableAsPerSelection
-                                                            .length ==
-                                                        0) {
-                                                      for (var qId
-                                                          in allSkippable) {
-                                                        final skipedQuestionIndex =
-                                                            survey.questions
-                                                                .indexWhere(
-                                                                    (question) =>
-                                                                        question
-                                                                            .questionId ==
-                                                                        qId);
-
-                                                        survey
-                                                            .questions[
-                                                                skipedQuestionIndex]
-                                                            .visible = true;
-                                                        _surveyCubit.updateQuestion(
-                                                            survey.surveyId,
-                                                            survey.questions[
-                                                                skipedQuestionIndex]);
-                                                      }
-
-                                                      hideArray =
-                                                          skippableAsPerSelection;
-                                                      setState(() {});
-                                                    } else {
-                                                      hideArray =
-                                                          skippableAsPerSelection;
-                                                      setState(() {});
-                                                    }
-
-                                                    // print(hideArray);
-                                                  }
-                                                })),
-                                      );
-                                    }
-                                  },
-                                );
-                              }
-                              if (state is SurveyError) {
+                                              })),
+                                    );
+                                  }
+                                },
+                              );
+                                                          if (state is SurveyError) {
                                 return Center(
                                   child: ErrorMessage(
                                     title: 'Failed to fetch survey!',
@@ -354,7 +350,7 @@ class _SurveyQuestionnaireState extends State<SurveyQuestionnaire> {
                                     buttonTitle: 'Retry',
                                     onButtonPressed: () {
                                       _surveyCubit.getSurveyWithQuestions(
-                                          widget.surveyResponse.surveyId);
+                                          widget.surveyResponse!.surveyId!);
                                     },
                                   ),
                                 );
@@ -375,7 +371,7 @@ class _SurveyQuestionnaireState extends State<SurveyQuestionnaire> {
                             title: "NEXT",
                             onPressed: () async {
                               _surveyCubit.validateSurvey(
-                                  widget.surveyResponse.surveyId);
+                                  widget.surveyResponse!.surveyId!);
                             },
                             padding: 25.0,
                           );

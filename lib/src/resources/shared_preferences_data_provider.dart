@@ -1,4 +1,3 @@
-import 'package:meta/meta.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferencesDataProvider {
@@ -7,53 +6,63 @@ class SharedPreferencesDataProvider {
   static const String USER_NAME = 'user_name';
   static const String USER_MAIL = 'user_mail';
 
-  Future<bool> saveAccessToken({@required String accessToken}) async {
+  Future<bool> saveAccessToken({required String? accessToken}) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString(TOKEN, accessToken);
+    if (accessToken == null) {
+      await prefs.remove(TOKEN);
+    } else {
+      await prefs.setString(TOKEN, accessToken);
+    }
     return true;
   }
 
   Future<String> getAccessToken() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String accessToken = prefs.getString(TOKEN) ?? '';
-    return accessToken;
+    return prefs.getString(TOKEN) ?? '';
   }
 
-  Future<bool> saveUserId(int id) async {
+  Future<bool> saveUserId(int? id) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(USER_ID, id);
+    if (id == null) {
+      await prefs.remove(USER_ID);
+    } else {
+      await prefs.setInt(USER_ID, id);
+    }
     return true;
   }
 
   Future<int> getUserId() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    int id = prefs.getInt(USER_ID) ?? 0;
-    return id;
+    return prefs.getInt(USER_ID) ?? 0;
   }
 
-  Future<bool> saveUserName(String name) async {
+  Future<bool> saveUserName(String? name) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString(USER_NAME, name);
+    if (name == null) {
+      await prefs.remove(USER_NAME);
+    } else {
+      await prefs.setString(USER_NAME, name);
+    }
     return true;
   }
 
   Future<String> getUserName() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String name = prefs.getString(USER_NAME) ?? '';
-    return name;
+    return prefs.getString(USER_NAME) ?? '';
   }
 
-
-  Future<bool> saveUserMail(String mail) async {
+  Future<bool> saveUserMail(String? mail) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString(USER_MAIL, mail);
+    if (mail == null) {
+      await prefs.remove(USER_MAIL);
+    } else {
+      await prefs.setString(USER_MAIL, mail);
+    }
     return true;
   }
 
   Future<String> getUserMail() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String mail = prefs.getString(USER_MAIL) ?? '';
-    return mail;
+    return prefs.getString(USER_MAIL) ?? '';
   }
-
 }

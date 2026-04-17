@@ -1,6 +1,6 @@
 class LocationResponse {
-  int status;
-  List<Location> locations;
+  int? status;
+  List<Location>? locations;
 
   LocationResponse({this.status, this.locations});
 
@@ -9,24 +9,22 @@ class LocationResponse {
     if (json['list'] != null) {
       locations = <Location>[];
       json['list'].forEach((v) {
-        locations.add(new Location.fromJson(v));
+        locations!.add(Location.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = {};
     data['status'] = this.status;
-    if (this.locations != null) {
-      data['list'] = this.locations.map((v) => v.toJson()).toList();
-    }
+    data['list'] = this.locations?.map((v) => v.toJson()).toList();
     return data;
   }
 }
 
 class Location {
-  String siteid;
-  String name;
+  String? siteid;
+  String? name;
 
   Location({this.siteid, this.name});
 
@@ -36,7 +34,7 @@ class Location {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = {};
     data['siteid'] = this.siteid;
     data['name'] = this.name;
     return data;
